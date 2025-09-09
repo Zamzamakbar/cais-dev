@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import ViewButton from "../../../components/button/ViewButton";
-// sesuaikan path
 
 // Data statis
 const initialSpkDatas = [
@@ -50,10 +50,9 @@ const useSpkData = () => {
   const withAction = data.map((spk) => ({
     ...spk,
     action: (
-      <viewButton
-  
-        onClick={() => alert(`Lihat detail SPK: ${spk.noSpk}`)}
-      />
+      <Link to={`/spk/view/${encodeURIComponent(spk.noSpk)}`}>
+        <ViewButton />
+      </Link>
     ),
   }));
 

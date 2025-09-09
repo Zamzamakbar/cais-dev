@@ -4,16 +4,22 @@ function SpkListTable({ data }) {
       <table className="min-w-full border-collapse border border-transparent">
         <thead className="border-b border-gray-300">
           <tr>
-            {["NO.SPK", "TANGGAL", "LEADS/CUSTOMER", "Site", "Status", "Created By", "Aksi"].map(
-              (header) => (
-                <th
-                  key={header}
-                  className="text-left font-semibold py-3 px-4 text-gray-700"
-                >
-                  {header}
-                </th>
-              )
-            )}
+            {[
+              "NO.SPK",
+              "TANGGAL",
+              "LEADS/CUSTOMER",
+              "Site",
+              "Status",
+              "Created By",
+              "Aksi",
+            ].map((header) => (
+              <th
+                key={header}
+                className="text-left font-semibold py-3 px-4 text-gray-700"
+              >
+                {header}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -22,7 +28,9 @@ function SpkListTable({ data }) {
               key={idx}
               className={spk.highlight ? "bg-orange-100" : "hover:bg-gray-50"}
             >
-              <td className="py-3 px-4 font-bold text-indigo-900">{spk.noSpk}</td>
+              <td className="py-3 px-4 font-bold text-indigo-900">
+                {spk.noSpk}
+              </td>
               <td className="py-3 px-4">{spk.tanggal}</td>
               <td className="py-3 px-4">{spk.leadsCustomer}</td>
               <td className="py-3 px-4">{spk.site}</td>
