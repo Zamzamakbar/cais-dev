@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import InputField from "../../../../shared/presentation/components/Input";
-import Label from "../../../../shared/presentation/components/Label";
-import Options from "../../../../shared/presentation/components/Option";
+import InputField from "../../../../../shared/presentation/components/Input";
+import Label from "../../../../../shared/presentation/components/Label";
+import Options from "../../../../../shared/presentation/components/Option";
 
 
 const QuotationStep2 = () => {

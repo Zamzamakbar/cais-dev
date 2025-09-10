@@ -1,8 +1,8 @@
 import { useState } from "react";
-import Label from "../../../../shared/presentation/components/Label";
-import InputField from "../../../../shared/presentation/components/Input";
-import Options from "../../../../shared/presentation/components/Option";
-import OptionSearch from "../../../../shared/presentation/components/OptionSearch";
+import Label from "../../../../../shared/presentation/components/Label";
+import InputField from "../../../../../shared/presentation/components/Input";
+import Options from "../../../../../shared/presentation/components/Option";
+import OptionSearch from "../../../../../shared/presentation/components/OptionSearch";
 import ModalAddItem from "../Modal/AddItemModal";
 
 const QuotationStep10 = () => {

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import InputField from "../../../../shared/presentation/components/Input";
-import Label from "../../../../shared/presentation/components/Label";
-import Options from "../../../../shared/presentation/components/Option";
-import OptionSearch from "../../../../shared/presentation/components/OptionSearch"; 
+import InputField from "../../../../../shared/presentation/components/Input";
+import Label from "../../../../../shared/presentation/components/Label";
+import Options from "../../../../../shared/presentation/components/Option";
+import OptionSearch from "../../../../../shared/presentation/components/OptionSearch"; 
 
 const QuotationStep5 = () => {
   const [nominalAsuransi, setNominalAsuransi] = useState("");

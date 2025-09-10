@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import InputField from "../../../../shared/presentation/components/Input";
-import Label from "../../../../shared/presentation/components/Label";
-import OptionSearch from "../../../../shared/presentation/components/OptionSearch"; // Asumsi nama file OptionSearch.jsx
+import InputField from "../../../../../shared/presentation/components/Input";
+import Label from "../../../../../shared/presentation/components/Label";
+import OptionSearch from "../../../../../shared/presentation/components/OptionSearch"; // Asumsi nama file OptionSearch.jsx
 
 const QuotationStep3 = () => {
   const [selectedPosition, setSelectedPosition] = useState("");
