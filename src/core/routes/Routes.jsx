@@ -1,4 +1,4 @@
-import QuotationRoutes from "./QuotationRoute";
+import QuotationRoutes from "./QuotationRoute"
 
 
 const routes = [
