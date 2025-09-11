@@ -1,5 +1,6 @@
 import { useState } from "react";
-function RekomendasiModal({ isOpen, onClose, leads, onSave }) {
+
+function RekomendasiModal({ isOpen, onClose, leads = [], onSave }) {
   const [namaGrup, setNamaGrup] = useState("");
   const [selected, setSelected] = useState([]);
 
@@ -27,7 +28,7 @@ function RekomendasiModal({ isOpen, onClose, leads, onSave }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-opacity-40">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray bg-opacity-40">
       <div className="bg-white rounded-xl shadow-lg w-full max-w-5xl">
         <form onSubmit={handleSubmit}>
           {/* Header */}
@@ -49,8 +50,8 @@ function RekomendasiModal({ isOpen, onClose, leads, onSave }) {
           <div className="p-6 space-y-4">
             <div className="bg-blue-50 text-blue-700 p-3 rounded-md text-sm flex items-start gap-2">
               <i className="mdi mdi-information-outline text-lg"></i>
-              Ketik nama grup untuk mencari perusahaan yang cocok
-              untuk dikelompokkan bersama.
+              Ketik nama grup untuk mencari perusahaan yang cocok untuk
+              dikelompokkan bersama.
             </div>
 
             {/* Input Nama Grup */}
@@ -81,7 +82,7 @@ function RekomendasiModal({ isOpen, onClose, leads, onSave }) {
                 <label className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
-                    checked={selected.length === leads.length}
+                    checked={leads.length > 0 && selected.length === leads.length}
                     onChange={toggleSelectAll}
                     className="rounded"
                   />
@@ -155,4 +156,5 @@ function RekomendasiModal({ isOpen, onClose, leads, onSave }) {
     </div>
   );
 }
+
 export default RekomendasiModal;
