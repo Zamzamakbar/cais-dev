@@ -4,9 +4,9 @@ module.exports = {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {
-      // Sesuaikan dengan kebutuhan
-    },
+    fontFamily: {
+        sans: ['Poppins', 'ui-sans-serif', 'system-ui'],
+      },
   },
   plugins: [],
 }

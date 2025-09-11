@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import routes from "./routes/Routes";
+import routes from "./core/routes/Routes";
 
 export default function App() {
   return (

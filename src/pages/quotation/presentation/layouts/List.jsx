@@ -1,12 +1,11 @@
-import useQuotationData from "../hooks/QuotationData";
+import useQuotationData from "../../hooks/QuotationData";
 
 import QuotationFilter from "../components/Filter";
-import QuotationSearch from "../components/Search";
+
 import QuotationListTable from "../components/table/QuotationListTable";
-import ExportButton from "../../../components/button/ExportButton";
-import AddPageButton from "../../../components/button/AddPageButton";
-
-
+import ExportButton from "../../../../shared/presentation/components/button/ExportButton";
+import AddPageButton from "../../../../shared/presentation/components/button/AddPageButton";
+import SearchField from "../../../../shared/presentation/components/Search";
 
 function QuotationList() {
     const quotations = useQuotationData();
@@ -20,7 +19,7 @@ function QuotationList() {
                 <ExportButton />
                 <AddPageButton text ='Tambah Quotation' route = '/quotation/add' />
             </div>
-            <QuotationSearch />
+            <SearchField />
             <QuotationListTable quotations={quotations} />
         </div>
     );
