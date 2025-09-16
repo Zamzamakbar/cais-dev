@@ -9,7 +9,7 @@ function LeadsModal({ isOpen, onClose, leads, onSelect }) {
         <h2 className="text-lg font-semibold mb-4">Pilih Leads</h2>
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
+          className="absolute top-3 right-3 text-slate-800 hover:text-gray-700">
           ✕
         </button>
 
@@ -29,7 +29,7 @@ function LeadsModal({ isOpen, onClose, leads, onSelect }) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-gray-500">Tidak ada data leads</p>
+          <p className="text-sm text-slate-800">Tidak ada data leads</p>
         )}
       </div>
     </div>

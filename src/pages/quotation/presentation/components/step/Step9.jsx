@@ -174,7 +174,7 @@ const QuotationStep9 = () => {
       </form>
 
       <div className="overflow-hidden rounded-lg border border-gray-600 mt-10">
-        <table className="w-full text-gray-500">
+        <table className="w-full text-slate-800">
           <thead>
             <tr className="bg-green-100 font-semibold text-sm text-center border-b border-gray-600">
               <th className="py-3 px-4">NAMA BARANG</th>

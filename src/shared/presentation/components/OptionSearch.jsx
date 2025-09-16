@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-function OptionSearch({ id, name, value, options = [], placeHolder = "Pilih data", width = "w-full", className, onChange }) {
+function OptionSearch({ id, name, value, options = [], placeHolder = "Pilih data", width = "w-full", className ="rounded-lg", onChange }) {
   const [searchTerm, setSearchTerm] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [selectedLabel, setSelectedLabel] = useState(placeHolder);
@@ -44,7 +44,7 @@ function OptionSearch({ id, name, value, options = [], placeHolder = "Pilih data
         className={`${width} ${className} border border-gray-300 py-2 px-3 text-gray-600 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer`}
       />
       {isOpen && (
-        <ul className="absolute z-10 w-full bg-white border border-gray-300 mt-1 max-h-60 overflow-y-auto rounded-lg shadow-lg">
+        <ul className="absolute z-10 w-full bg-white border border-gray-300 mt-1 max-h-60 overflow-y-auto rounded-lg shadow-lg overflow-hidden">
           {filteredOptions.length > 0 ? (
             filteredOptions.map((opsi, index) => (
               <li

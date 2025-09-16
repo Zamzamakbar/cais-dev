@@ -126,7 +126,7 @@ const QuotationStep5 = () => {
         <Label text="Detail Program" />
 
         <div className="overflow-hidden rounded-lg border border-gray-600">
-          <table className="w-full text-center text-gray-500">
+          <table className="w-full text-center text-slate-800">
             <thead>
               <tr className="bg-green-100 border-b border-gray-600 text-sm font-semibold">
                 <th rowSpan={2} className="py-3 px-4">
@@ -145,7 +145,7 @@ const QuotationStep5 = () => {
                   NOMINAL ASURANSI KESEHATAN SWASTA
                 </th>
               </tr>
-              <tr className="border-t border-gray-600 text-xs bg-gray-100 font-semibold text-gray-500">
+              <tr className="border-t border-gray-600 text-xs bg-gray-100 font-semibold text-slate-800">
                 <th className="py-2 px-3">JKK</th>
                 <th className="py-2 px-3 border-x border-gray-600">JKM</th>
                 <th className="py-2 px-3 border-x border-gray-600">JHT</th>
