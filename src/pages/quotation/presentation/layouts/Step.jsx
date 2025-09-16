@@ -57,8 +57,8 @@ function QuotationStep() {
   };
 
   return (
-    <div className="max-w-full mx-auto p-8">
-      <div className="bg-white rounded-xl shadow-md flex flex-col md:flex-row overflow-hidden">
+    
+      <div className="bg-white  rounded-xl shadow-md flex flex-col md:flex-row overflow-hidden">
         {/* Sidebar sinkron dengan step */}
         <SidebarStep currentStep={currentStep} />
 
@@ -257,7 +257,7 @@ function QuotationStep() {
           </div>
         </div>
       </div>
-    </div>
+    
   );
 }
 

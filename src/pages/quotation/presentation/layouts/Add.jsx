@@ -5,6 +5,7 @@ import CariLeadsButton from "../components/button/CariLeads";
 import BuatQuotationButton from "../components/button/BuatQuotation";
 import BackButton from "../../../../shared/presentation/components/button/BackButton";
 import Options from "../../../../shared/presentation/components/Option";
+import Label from "../../../../shared/presentation/components/Label";
 
 function QuotationAdd() {
     const [isModalOpen, setIsModalOpen] = useState(false);
@@ -34,7 +35,7 @@ function QuotationAdd() {
     ]
 
     return (
-        <div className="max-w-7xl mx-auto p-6">
+        <div className="">
             <div className="bg-gray-50 rounded-xl shadow-lg p-6">
                 {/* Header */}
                 <div className="flex justify-between text-[#5f6d7e] mb-6 text-base font-normal">
@@ -49,9 +50,9 @@ function QuotationAdd() {
                 <form className="flex flex-col gap-4">
                     {/* Nama Leads */}
                     <div className="flex items-center gap-4">
-                        <label htmlFor="leads" className="w-30 text-[#5f6d7e] text-end text-sm  gap-1">
-                            Nama Leads <span className="text-red-600">*</span>
-                        </label>
+                        <Label htmlFor="leads" text={<>Nama Leads <span className="text-red-600">*</span></>} />
+                            
+                        
                         <div className="flex-1 flex items-center">
                             <InputField
                                 type="text"

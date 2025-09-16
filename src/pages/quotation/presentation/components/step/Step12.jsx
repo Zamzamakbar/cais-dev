@@ -19,7 +19,7 @@ const QuotationStep12 =()=> {
     <div className="overflow-hidden border border-gray-500 rounded-lg">
       <table className="w-full">
         <thead>
-          <tr className="bg-green-100 border-b border-gray-500 text-gray-500 font-semibold text-sm">
+          <tr className="bg-green-100 border-b border-gray-500 text-slate-800 font-semibold text-sm">
             <th className=" p-2">NO.</th>
             <th className="border-x border-gray-500 p-2">PERJANJIAN</th>
             <th className=" p-2">AKSI</th>

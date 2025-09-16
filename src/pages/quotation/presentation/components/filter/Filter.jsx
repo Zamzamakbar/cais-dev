@@ -1,3 +1,7 @@
+import InputField from "../../../../../shared/presentation/components/Input";
+import Label from "../../../../../shared/presentation/components/Label";
+import Options from "../../../../../shared/presentation/components/Option";
+
 function QuotationFilter() {
     return (
         <form className="grid grid-cols sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 mb-6">
@@ -6,27 +10,25 @@ function QuotationFilter() {
                 { id: "tanggalDari", label: "Tanggal Dari", type: "date", value: "2025-06-01" },
                 { id: "tanggalSampai", label: "Tanggal Sampai", type: "date", value: "2025-09-02" }
             ].map((field) => (
-                <div key={field.id} className="flex flex-col text-xs text-gray-500">
-                    <label htmlFor={field.id} className="mb-1">{field.label}</label>
+                <div key={field.id} className="flex flex-col text-xs text-slate-800">
+                    <Label htmlFor={field.id} text={field.label} />
                     <div className="relative">
-                        <input
+                        <InputField
                             type={field.type}
                             id={field.id}
                             name={field.id}
                             defaultValue={field.value}
-                            className="border border-gray-300 rounded-md py-2 px-3 pr-10 text-gray-700 text-sm w-full focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="rounded-lg"
                         />
-                        <i className="far fa-calendar-alt absolute right-3 top-1/2 -translate-y-1/2 text-black text-base pointer-events-none"></i>
                     </div>
                 </div>
             ))}
 
             {["Entitas", "Kebutuhan", "Status Data"].map((label) => (
-                <div key={label} className="flex flex-col text-xs text-gray-500">
-                    <label className="mb-1">{label}</label>
-                    <select className="border border-gray-300 rounded-md py-2 px-3 text-gray-700 text-sm w-full appearance-none focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                        <option>- Semua {label} -</option>
-                    </select>
+                <div key={label} className="flex flex-col text-xs text-slate-800">
+                    <Label htmlFor={label} text={label} />
+                    <Options className="rounded-lg"/>
+                        
                 </div>
             ))}
 

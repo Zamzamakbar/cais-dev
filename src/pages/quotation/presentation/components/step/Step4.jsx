@@ -89,7 +89,7 @@ const QuotationStep4 = () => {
             >
               UMK
             </span>
-            <span className="text-gray-500 text-xs mb-1">KABUPATEN TAPIN</span>
+            <span className="text-slate-800 text-xs mb-1">KABUPATEN TAPIN</span>
             <span className="text-gray-600 font-semibold text-base mb-3">
               3.282.812
             </span>

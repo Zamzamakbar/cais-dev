@@ -46,7 +46,7 @@ const SidebarStep =({ currentStep })=> {
                         } else {
                             // Upcoming step
                             circleClass = "border-gray-300 text-gray-400 bg-white border-2";
-                            textClass = "text-gray-500";
+                            textClass = "text-slate-800";
                         }
 
                         return (

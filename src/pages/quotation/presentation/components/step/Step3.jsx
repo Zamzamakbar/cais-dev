@@ -60,7 +60,7 @@ const QuotationStep3 = () => {
       </div>
 
       <div className="overflow-hidden border rounded-lg border-gray-600">
-        <table className="w-full text-gray-500 text-sm">
+        <table className="w-full text-slate-800 text-sm">
           <thead>
             <tr className="border-b border-gray-600 bg-green-100 text-center font-semi-bold">
               <th className="py-3 md:text-left md:px-6">KEBUTUHAN</th>

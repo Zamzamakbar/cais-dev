@@ -1,7 +1,7 @@
 function SearchField() {
     return (
         <div className="flex justify-end mb-2">
-            <label htmlFor="search" className="text-sm text-gray-500 mr-2 self-center select-none">Cari:</label>
+            <label htmlFor="search" className="text-sm text-slate-800 mr-2 self-center select-none">Cari:</label>
             <input
                 id="search"
                 type="text"

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Upload } from "lucide-react"; // pakai icon lucide-react biar keren
 
 function InputField({
   type = "text",
@@ -10,14 +11,13 @@ function InputField({
   width = "w-full",
   height,
   defaultValue,
-  className = "",
+  className = "rounded-lg",
   mode,
   disabled: propDisabled = false,
   onChange,
 }) {
   const [value, setValue] = useState(initialValue || defaultValue || "");
 
-  // Sinkronisasi initialValue hanya sekali saat mount
   useEffect(() => {
     if (initialValue !== undefined) {
       setValue(initialValue);
@@ -36,6 +36,7 @@ function InputField({
     }
   };
 
+  // Textarea
   if (type === "textarea") {
     return (
       <textarea
@@ -46,12 +47,13 @@ function InputField({
         onChange={handleChange}
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
-        className={`${width} ${height} ${className} border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+        className={`${width} ${height} ${className} border border-gray-300 px-3 py-2 shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
         rows="3"
       />
     );
   }
 
+  // Rupiah formatting
   if (type === "rupiah") {
     const formattedValue = value ? value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") : "";
     return (
@@ -64,11 +66,38 @@ function InputField({
         onChange={handleChange}
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
-        className={`${width} ${height} ${className} border border-gray-300 text-gray-700 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+        className={`${width} ${height} ${className} border border-gray-300 shadow-sm text-gray-700 dark:text-gray-500 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
       />
     );
   }
 
+  // File input custom
+  if (type === "file") {
+    return (
+      <div className={`overflow-hidden shadow-md ${width} ${className}`}>
+        <label
+          htmlFor={id}
+          className={`flex items-center gap-2 px-4 py-2 border-2 border-dashed shadow-sm border-gray-600 cursor-pointer bg-gray-50 hover:bg-gray-100 text-sm text-gray-600 ${className}`}
+        >
+          <Upload className="w-4 h-4 text-blue-500" />
+          <span>{value ? value.split("\\").pop() : "Pilih File"}</span>
+        </label>
+        <input
+          type="file"
+          id={id}
+          name={name}
+          onChange={(e) => {
+            setValue(e.target.value);
+            handleChange(e);
+          }}
+          disabled={propDisabled || mode === "disabled"}
+          className="hidden"
+        />
+      </div>
+    );
+  }
+
+  // Default input
   return (
     <input
       type={type}
@@ -80,7 +109,7 @@ function InputField({
       onChange={handleChange}
       readOnly={mode === "readonly"}
       disabled={propDisabled || mode === "disabled"}
-      className={`${width} ${height} ${className} border border-gray-300 text-gray-700 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+      className={`${width} ${height} ${className} border border-gray-300 text-gray-700 dark:text-gray-900 bg-white dark:bg-gray-100 placeholder-gray-500 shadow-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
     />
   );
 }
