@@ -1,7 +1,7 @@
-import LeadsAdd from "../pages/leads/layouts/add";
-import LeadsList from "../pages/leads/layouts/list";
-import GroupsView from "../pages/leads/layouts/ViewGroups";
-import LeadsView from "../pages/leads/layouts/ViewLeads";
+import LeadsAdd from "../../pages/leads/presentation/layouts/add";
+import LeadsList from "../../pages/leads/presentation/layouts/list";
+import GroupsView from "../../pages/leads/presentation/layouts/ViewGroups";
+import LeadsView from "../../pages/leads/presentation/layouts/ViewLeads";
 
 const leadsRoutes = [
   {

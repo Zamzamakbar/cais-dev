@@ -25,14 +25,33 @@ function InputField({
   }, [initialValue]);
 
   const handleChange = (e) => {
-    const rawValue = e.target.value;
-    setValue(rawValue);
+    // Tangani perubahan untuk checkbox secara terpisah
+    if (type === "checkbox") {
+      if (onChange) {
+        // Kirim nilai boolean e.target.checked ke parent
+        onChange({
+          ...e,
+          target: {
+            ...e.target,
+            checked: e.target.checked,
+            value: e.target.value,
+          },
+        });
+      }
+    } else {
+      // Tangani perubahan untuk tipe input lainnya
+      const rawValue = e.target.value;
+      setValue(rawValue);
 
-    if (onChange) {
-      onChange({
-        ...e,
-        target: { ...e.target, value: type === "rupiah" ? rawValue.replace(/\D/g, "") : rawValue },
-      });
+      if (onChange) {
+        onChange({
+          ...e,
+          target: {
+            ...e.target,
+            value: type === "rupiah" ? rawValue.replace(/\D/g, "") : rawValue,
+          },
+        });
+      }
     }
   };
 
@@ -53,7 +72,9 @@ function InputField({
   }
 
   if (type === "rupiah") {
-    const formattedValue = value ? value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") : "";
+    const formattedValue = value
+      ? value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
+      : "";
     return (
       <input
         type="text"
@@ -65,6 +86,19 @@ function InputField({
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
         className={`${width} ${height} ${className} border border-gray-300 text-gray-700 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+      />
+    );
+  }
+  if (type === "checkbox") {
+    return (
+      <input
+        type="checkbox"
+        id={id}
+        name={name}
+        checked={checked} // ✅ Gunakan prop 'checked'
+        onChange={handleChange}
+        disabled={propDisabled || mode === "disabled"}
+        className={`${className} border border-gray-300 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
       />
     );
   }

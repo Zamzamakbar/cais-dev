@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import ViewButton from "../../../components/button/ViewButton";
+import ViewButton from "../../../shared/presentation/components/button/ViewButton";
 
-// Data statis
 const initialSpkDatas = [
   {
     noSpk: "SPK/AAAPO-072025-00001",

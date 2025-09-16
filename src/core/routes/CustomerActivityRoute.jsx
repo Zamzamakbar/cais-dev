@@ -1,6 +1,7 @@
-import AddActivity from "../pages/customeractivity/layouts/add";
-import ListActivity from "../pages/customeractivity/layouts/list";
-import ActivityView from "../pages/customeractivity/layouts/view";
+import AddActivity from "../../pages/customeractivity/presentation/layouts/add";
+import ListActivity from "../../pages/customeractivity/presentation/layouts/list";
+import ActivityView from "../../pages/customeractivity/presentation/layouts/view";
+
 
 const ActivityRoutes = [
   {
@@ -13,7 +14,7 @@ const ActivityRoutes = [
   },
   {
   path: "/Customer-Activity/view/:nomor",
-  element: <ActivityView />,
+  element: <ActivityView/>,
 }
 
 ];

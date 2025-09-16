@@ -1,6 +1,6 @@
-import AddSpk from "../pages/spk/layouts/AddSpk";
-import SpkList from "../pages/spk/layouts/list";
-import ViewSpk from "../pages/spk/layouts/ViewSpk";
+import AddSpk from "../../pages/spk/presentation/layouts/AddSpk";
+import SpkList from "../../pages/spk/presentation/layouts/list";
+import ViewSpk from "../../pages/spk/presentation/layouts/ViewSpk";
 
 const SpkRoutes = [
   {

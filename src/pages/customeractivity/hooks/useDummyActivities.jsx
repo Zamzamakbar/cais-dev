@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import dummyActivities from './DummyData';
+import dummyActivities from './dummyData';
+
 // Pastikan path ini sesuai dengan lokasi file dummyData.js Anda
 
 
