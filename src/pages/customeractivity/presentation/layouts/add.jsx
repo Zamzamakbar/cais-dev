@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import LeadsModal from "../components/Modals/LeadsModal";
 import EmailModal from "../components/Modals/EmailModal";
 import CustomerActivityForm from "../components/Forms/ActivityForm";
+import Title from "../../../../shared/presentation/components/Title";
 
 function AddActivity() {
   const [showLeadsModal, setShowLeadsModal] = useState(false);
@@ -72,7 +73,7 @@ function AddActivity() {
   return (
     <div className="container-fluid flex-grow-1 p-8">
       <div className="flex justify-between items-center mb-6">
-        <h4 className="text-xl font-bold">Sales / Customer Activity Baru</h4>
+       <Title className="m-0">Sales/ Customer Activity Baru</Title>
         <div className="flex items-center space-x-4">
           <button
             className={`btn btn-secondary ${

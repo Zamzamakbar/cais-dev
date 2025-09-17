@@ -8,6 +8,7 @@ import ActivityPilihSales from "../Section/ActivityPilihSales";
 import ActivityPilihCRM from "../Section/ActivityPilihCRM";
 import Label from "../../../../../shared/presentation/components/Label";
 import InputField from "../../../../../shared/presentation/components/Input";
+import Options from "../../../../../shared/presentation/components/Option";
 
 function ActivitySection({ formData, handleChange, onOpenEmailModal }) {
   const [activityType, setActivityType] = useState("");
@@ -83,9 +84,9 @@ function ActivitySection({ formData, handleChange, onOpenEmailModal }) {
 
       {/* Dropdown Pilih Activity */}
       <div className="mt-4">
-        <label className="block text-sm font-medium text-gray-700">
+        <Label className="block text-sm font-medium text-gray-700">
           Pilih Activity <span className="text-red-500">*</span>
-        </label>
+        </Label>
         <Options
           id="tipe-select"
           name="tipe"
@@ -114,7 +115,7 @@ function ActivitySection({ formData, handleChange, onOpenEmailModal }) {
         <div className="mt-4">
           <Label htmlFor="notes_tipe" text="Keterangan" />
           <InputField
-            as="textarea"
+            type="textarea"
             id="notes_tipe"
             name="notes_tipe"
             value={formData.notes_tipe || ""}

@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import Label from "../../../../../shared/presentation/components/Label";
+import InputField from "../../../../../shared/presentation/components/Input";
 
 // Helper function to calculate duration in hours and minutes
 const calculateDuration = (startTime, endTime) => {
@@ -30,10 +32,10 @@ function ActivityTelepon({ formData, handleChange }) {
     <>
       {/* Kolom Tanggal */}
       <div className="mt-4">
-        <label className="block text-sm font-medium text-gray-700">
+        <Label className="block text-sm font-medium text-gray-700">
           Tanggal <span className="text-red-500">*</span>
-        </label>
-        <input
+        </Label>
+        <InputField
           type="date"
           name="tgl_realisasi_telepon"
           value={formData.tgl_realisasi_telepon || ""}
@@ -46,10 +48,10 @@ function ActivityTelepon({ formData, handleChange }) {
         <div className="grid grid-cols-2 gap-4">
           {/* Label dan Input untuk Start */}
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <Label className="block text-sm font-medium text-gray-700">
               Start <span className="text-red-500">*</span>
-            </label>
-            <input
+            </Label>
+            <InputField
               type="time"
               name="start"
               value={formData.start || ""}
@@ -61,10 +63,10 @@ function ActivityTelepon({ formData, handleChange }) {
         <div className="grid grid-cols-2 gap-4 rounded-md b">
           {/* Label dan Input untuk End */}
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <Label className="block text-sm font-medium text-gray-700">
               End <span className="text-red-500">*</span>
-            </label>
-            <input
+            </Label>
+            <InputField
               type="time"
               name="end"
               value={formData.end || ""}
@@ -77,10 +79,10 @@ function ActivityTelepon({ formData, handleChange }) {
 
       {/* Kolom Durasi */}
       <div className="mt-4">
-        <label className="block text-sm font-medium text-gray-700">
+        <Label className="block text-sm font-medium text-gray-700">
           Durasi
-        </label>
-        <input
+        </Label>
+        <InputField
           type="text"
           name="durasi"
           readOnly

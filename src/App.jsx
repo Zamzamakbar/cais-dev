@@ -7,7 +7,7 @@ import { ThemeProvider } from "./shared/presentation/styles/ThemeProvider";
 export default function App() {
   return (
     <ThemeProvider>
-      <div className="flex h-screen bg-gray-100 dark:bg-gray-700">
+      <div className="flex h-screen bg-bacground dark:bg-background-dark">
         <Sidebar />
         <main className="flex-1 p-8 overflow-auto">
           <Routes>

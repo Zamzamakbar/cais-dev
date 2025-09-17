@@ -1,4 +1,7 @@
 import React, { useRef } from 'react';
+import Label from "../../../../../shared/presentation/components/Label";
+import InputField from '../../../../../shared/presentation/components/Input';
+import Title from '../../../../../shared/presentation/components/Title';
 
 function EmailModal({ show, onClose, leadsData }) {
   const modalRef = useRef(null);
@@ -30,8 +33,8 @@ function EmailModal({ show, onClose, leadsData }) {
       className={`fixed inset-0 z-50 overflow-y-auto transform transition-all ease-in-out duration-300 ${show ? 'block opacity-100 scale-100' : 'hidden opacity-0 scale-95'}`}
       style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}
     >
-      <div className="flex items-center justify-center min-h-screen p-4">
-        <div className="relative bg-white w-full max-w-2xl p-6 rounded-lg shadow-xl">
+      <div className="flex items-center justify-center min-h-screen p-4  ">
+        <div className="relative bg-white w-full max-w-2xl p-6 rounded-lg shadow-xl dark:bg-gray-700">
           <button
             type="button"
             className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
@@ -40,31 +43,31 @@ function EmailModal({ show, onClose, leadsData }) {
             &times;
           </button>
           <div className="text-center mb-6">
-            <h3 className="text-xl font-bold">Kirim Email</h3>
+            <Title className="text-center" subtitle="Kirim email ke Leads, Sales, dan Branch Manager" >Kirim Email</Title>
           </div>
           <div className="space-y-4">
             <div>
-              <label htmlFor="email-subject" className="block text-sm font-medium text-gray-700">Subject</label>
-              <input type="text" id="email-subject" className="mt-1 block w-full rounded-md border-gray-300 p-2" placeholder="Subject" />
+              <Label htmlFor="email-subject">Subject</Label>
+              <InputField type="text" id="email-subject" className="mt-1 block w-full rounded-md border-gray-300 p-2" placeholder="Subject" />
             </div>
             <div>
               <label htmlFor="email-body" className="block text-sm font-medium text-gray-700">Body</label>
               <textarea id="email-body" className="mt-1 block w-full rounded-md border-gray-300 p-2" rows="5" placeholder="Body"></textarea>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700">Kirim ke:</label>
+              <Label>Kirim ke:</Label>
               <div className="space-y-2 mt-2">
                 <div className="flex items-center">
-                  <input type="checkbox" id="kirim-ke-leads" className="h-4 w-4 text-indigo-600 border-gray-300 rounded" />
-                  <label htmlFor="kirim-ke-leads" className="ml-2 block text-sm text-gray-900">Leads / Customer (<span id="txt-email-leads">{leadsData.email_leads || '-'}</span>)</label>
+                  <InputField type="checkbox" id="kirim-ke-leads" className="h-4 w-4 text-indigo-600 border-gray-300 rounded" />
+                  <Label htmlFor="kirim-ke-leads" className="ml-2 block text-sm text-gray-900">Leads (<span id="txt-email-leads">{leadsData.email_leads || '-'}</span>)</Label>
                 </div>
                 <div className="flex items-center">
-                  <input type="checkbox" id="kirim-ke-sales" className="h-4 w-4 text-indigo-600 border-gray-300 rounded" />
-                  <label htmlFor="kirim-ke-sales" className="ml-2 block text-sm text-gray-900">Sales (<span id="txt-email-sales">{leadsData.email_sales || '-'}</span>)</label>
+                  <InputField type="checkbox" id="kirim-ke-sales" className="h-4 w-4 text-indigo-600 border-gray-300 rounded" />
+                  <Label htmlFor="kirim-ke-sales" className="ml-2 block text-sm text-gray-900">Sales (<span id="txt-email-sales">{leadsData.email_sales || '-'}</span>)</Label>
                 </div>
                 <div className="flex items-center">
-                  <input type="checkbox" id="kirim-ke-branch-manager" className="h-4 w-4 text-indigo-600 border-gray-300 rounded" />
-                  <label htmlFor="kirim-ke-branch-manager" className="ml-2 block text-sm text-gray-900">Branch Manager (<span id="txt-email-branch-manager">{leadsData.email_branch_manager || '-'}</span>)</label>
+                  <InputField type="checkbox" id="kirim-ke-branch-manager" className="h-4 w-4 text-indigo-600 border-gray-300 rounded" />
+                  <Label htmlFor="kirim-ke-branch-manager" className="ml-2 block text-sm text-gray-900">Branch Manager (<span id="txt-email-branch-manager">{leadsData.email_branch_manager || '-'}</span>)</Label>
                 </div>
               </div>
             </div>

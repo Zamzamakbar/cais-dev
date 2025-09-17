@@ -1,6 +1,9 @@
 // src/components/Modals/LeadsModal.jsx
 import React from "react";
-import { leadsDummy1 } from '../../../hooks/leadsDummy1';// ✅ import function dummy
+import { leadsDummy1 } from "../../../hooks/leadsDummy1";
+import Label from "../../../../../shared/presentation/components/Label";
+import Title from "../../../../../shared/presentation/components/Title";
+// ✅ import function dummy
 
 function LeadsModal({ show, onClose, onSelect }) {
   if (!show) return null;
@@ -8,8 +11,8 @@ function LeadsModal({ show, onClose, onSelect }) {
   const leads = leadsDummy1(); // ✅ panggil function dummy
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-white w-full max-w-5xl rounded-lg shadow-lg p-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center ">
+      <div className="bg-white w-full max-w-5xl rounded-lg shadow-lg p-6 relative dark:bg-gray-700">
         {/* Close Button */}
         <button
           className="absolute top-4 right-4 text-gray-400 hover:text-gray-600"
@@ -19,14 +22,16 @@ function LeadsModal({ show, onClose, onSelect }) {
         </button>
 
         {/* Title */}
-        <h3 className="text-xl font-bold text-center mb-6">
+        <Title
+          className=" text-center"
+          subtitle="Klik pada baris untuk memilih leads."
+        >
           Daftar Leads / Customer
-        </h3>
-
+        </Title>
         {/* Table */}
         <div className="overflow-x-auto">
-          <table className="w-full text-sm border border-gray-200">
-            <thead className="bg-gray-100 text-gray-700">
+          <table className="w-full text-sm border border-gray-200 rounded-lg">
+            <thead className="bg-sky-100 text-gray-700">
               <tr>
                 {[
                   "No Leads",
@@ -50,7 +55,7 @@ function LeadsModal({ show, onClose, onSelect }) {
               {leads.map((lead) => (
                 <tr
                   key={lead.noLeads}
-                  className="border-t hover:bg-blue-50 cursor-pointer transition"
+                  className="border-t hover:bg-blue-50 cursor-pointer transition dark:hover:bg-gray-600d drak:bg-white"
                   onClick={() => onSelect(lead)} // ✅ klik baris langsung pilih
                 >
                   <td className="px-3 py-2 text-center">{lead.noLeads}</td>

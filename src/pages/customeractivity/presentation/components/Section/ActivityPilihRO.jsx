@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import Label from "../../../../../shared/presentation/components/Label";
+import Options from "../../../../../shared/presentation/components/Option";
 
 function ActivityPilihRO({ spvRoList = [], roList = [] }) {
   const [selectedSpv, setSelectedSpv] = useState("");
@@ -41,49 +43,39 @@ function ActivityPilihRO({ spvRoList = [], roList = [] }) {
 
       {/* Supervisor Select */}
       <div className="grid grid-cols-12 gap-4 mb-4">
-        <label className="col-span-2 text-sm font-medium text-gray-700 text-right">
+        <Label className="col-span-2 text-sm font-medium text-gray-700 text-right">
           Supervisor <span className="text-red-500">*</span>
-        </label>
+        </Label>
         <div className="col-span-10">
-          <select
+          <Options
             id="spv_ro"
             name="spv_ro"
             value={selectedSpv}
             onChange={(e) => setSelectedSpv(e.target.value)}
             className="mt-1 block w-full rounded-md border border-gray-300 p-2 shadow-sm  hover:border-sky-600 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-          >
-            <option value="">- Pilih data -</option>
-            {spvRoList.map((value) => (
-              <option key={value.id} value={value.id}>
-                {value.full_name}
-              </option>
-            ))}
-          </select>
+            options={[{ value: "", label: "- Pilih data -" }]}
+          
+          />
         </div>
       </div>
 
       {/* RO Select + Add Button */}
       <div className="grid grid-cols-12 gap-4 mb-4">
-        <label className="col-span-2 text-sm font-medium text-gray-700 text-right">
+        <Label className="col-span-2 text-sm font-medium text-gray-700 text-right">
           RO <span className="text-red-500">*</span>
-        </label>
+        </Label>
         <div className="col-span-10">
           <div className="grid grid-cols-12 gap-4">
             <div className="col-span-8">
-              <select
+              <Options
                 id="ro"
                 name="ro"
                 value={selectedRo}
                 onChange={(e) => setSelectedRo(e.target.value)}
                 className="mt-1 block w-full rounded-md  border border-gray-300 p-2 shadow-sm  hover:border-sky-600 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-              >
-                <option value="">- Pilih data -</option>
-                {roList.map((value) => (
-                  <option key={value.id} value={value.id}>
-                    {value.full_name}
-                  </option>
-                ))}
-              </select>
+                options={[{ value: "", label: "- Pilih data -" }]}
+              />
+              {/* - ubah options dengan db  */}
             </div>
             <div className="col-span-4">
               <button

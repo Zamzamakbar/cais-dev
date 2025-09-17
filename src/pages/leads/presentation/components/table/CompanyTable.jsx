@@ -8,7 +8,7 @@ function CompanyTable({ companies, onRemove, onView, onAdd }) {
           onClick={onAdd}
           className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md text-sm shadow"
         >
-          + Tambah Perusahaan
+        + Tambah Perusahaan
         </button>
       </div>
 

@@ -6,6 +6,7 @@ import useDummyActivities from "../../hooks/useDummyActivities";
 import Loader from "../../../../shared/presentation/components/Loader";
 import NoResults from "../../../../shared/presentation/components/NoResults";
 import AddPageButton from "../../../../shared/presentation/components/button/AddPageButton";
+import Title from "../../../../shared/presentation/components/Title";
 
 function ListActivity() {
   // 1. Remove manual state management and use the custom hook instead.
@@ -31,11 +32,11 @@ function ListActivity() {
 
   return (
     <div className="container mx-auto p-4">
-      <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+      <div className="bg-background dark:bg-gray-600 rounded-lg shadow-lg overflow-hidden">
         <div className="p-6">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6">
+         <Title as="h2" className="text-2xl font-semibold text-gray-900 dark:text-gray-100"subtitle={"Sales / Customer Activity"}>
             Customer Activity
-          </h2>
+          </Title>
           <AddPageButton
             text="Tambah Activity"
             route="/customer-activity/add"

@@ -66,7 +66,7 @@ function InputField({
         onChange={handleChange}
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
-        className={`${width} ${height} ${className} border border-gray-300 px-3 py-2 shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+        className={`${width} ${height} ${className} bg-white border border-gray-300 px-3 py-2 shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-blue-500  dark:text-gray-500 placeholder-gray-400`}
         rows="3"
       />
     );
@@ -87,7 +87,7 @@ function InputField({
         onChange={handleChange}
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
-        className={`${width} ${height} ${className} border border-gray-300 shadow-sm text-gray-700 dark:text-gray-500 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+        className={`${width} ${height} ${className} border border-gray-300 shadow-sm text-gray-700 dark:text-gray-500 dark:bg-gray-100 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
       />
     );
   }
@@ -143,7 +143,7 @@ function InputField({
       onChange={handleChange}
       readOnly={mode === "readonly"}
       disabled={propDisabled || mode === "disabled"}
-      className={`${width} ${height} ${className} border border-gray-300 text-gray-700 dark:text-gray-900 bg-white dark:bg-gray-100 placeholder-gray-500 shadow-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+      className={`${width} ${height} ${className} border border-gray-300 text-gray-700 dark:text-gray-900 bg-white dark:bg-gray-200 placeholder-gray-500 shadow-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
     />
   );
 }

@@ -39,7 +39,7 @@ function Dropzone({ onFilesSelected }) {
   };
 
   return (
-    <div className="border-dashed border-2 border-gray-300 rounded-lg p-6 text-center h-48 flex flex-col justify-center hover:border-sky-600 shadow-sm">
+    <div className="border-dashed border-2 border-gray-300 rounded-lg p-6 text-center h-48 flex flex-col justify-center hover:border-sky-600 shadow-lg dark:border-gray-600 dark:hover:border-sky-400 bg-gray-100 dark:bg-gray-600">
       {files.length === 0 ? (
         <div
           {...getRootProps()}

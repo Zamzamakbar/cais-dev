@@ -2,6 +2,8 @@ import { useState } from 'react';
 
 import ActivityDetail from './ActivityDetail';
 import { formatDate, timeAgo } from '../../../../utils/helpers';
+import Title from '../../../../shared/presentation/components/Title';
+import Label from '../../../../shared/presentation/components/Label';
 
 function ActivityItem({ activity }) {
   const [showDetail, setShowDetail] = useState(false);
@@ -35,11 +37,13 @@ function ActivityItem({ activity }) {
   return (
     <li className="relative pl-8 pb-8 border-l-2 border-gray-200 last:border-l-0">
       <div className="absolute top-0 left-[-7px] w-4 h-4 rounded-full bg-white border-2 border-blue-500"></div>
-      <div className="bg-white p-6 rounded-lg shadow-md transition-shadow hover:shadow-lg">
+      <div className="bg-gray-100 dark:bg-gray-700 p-6 rounded-lg shadow-md transition-shadow hover:shadow-lg">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-          <h4 className="text-xl font-bold text-gray-800">
+          {/* <h4 className="text-xl font-bold text-gray-800">
             <strong>{activity.nomor}</strong> - {activity.nama_sales || 'Tidak ada sales'}
-          </h4>
+          </h4> */}
+          <Title as="h4">
+            <strong>{activity.nomor}</strong> - {activity.nama_sales || 'Tidak ada sales'}</Title>
           <span className="text-sm text-gray-500 bg-gray-100 py-1 px-3 rounded-full">
             {activity.created_at
               ? timeAgo(activity.created_at)
@@ -50,36 +54,36 @@ function ActivityItem({ activity }) {
         <div className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
-              <span className="block text-sm text-gray-500">Nama Perusahaan</span>
+              <Label className="block text-sm text-gray-500">Nama Perusahaan</Label>
               <span className="block font-medium text-gray-800">{activity.leads?.nama}</span>
             </div>
             <div>
-              <span className="block text-sm text-gray-500">Tanggal Aktivitas</span>
+              <Label className="block text-sm text-gray-500">Tanggal Aktivitas</Label>
               <span className="block font-medium text-gray-800">
                 {formatDate(activity.tgl_activity)}
               </span>
             </div>
             <div>
-              <span className="block text-sm text-gray-500">Status Leads</span>
+              <Label className="block text-sm text-gray-500">Status Leads</Label>
               <span className="block font-medium">{statusBadge}</span>
             </div>
             <div>
-              <span className="block text-sm text-gray-500">Tipe Aktivitas</span>
+              <Label className="block text-sm text-gray-500">Tipe Aktivitas</Label>
               <span className="block font-medium">{tipeBadge}</span>
             </div>
             <div>
-              <span className="block text-sm text-gray-500">Wilayah</span>
+              <Label className="block text-sm text-gray-500">Wilayah</Label>
               <span className="block font-medium text-gray-800">{activity.leads?.branch}</span>
             </div>
             <div>
-              <span className="block text-sm text-gray-500">Kebutuhan</span>
+              <Label className="block text-sm text-gray-500">Kebutuhan</Label>
               <span className="block font-medium text-gray-800">
                 {activity.kebutuhan || activity.leads?.kebutuhan || '-'}
               </span>
             </div>
           </div>
           <div>
-            <span className="block text-sm text-gray-500 mb-1">Keterangan</span>
+            <Label className="block text-sm text-gray-500 mb-1">Keterangan</Label>
             <p className="text-gray-800">{activity.keterangan || '-'}</p>
           </div>
         </div>

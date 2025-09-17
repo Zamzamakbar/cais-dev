@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import Label from "../../../../../shared/presentation/components/Label";
+import Options from "../../../../../shared/presentation/components/Option";
 
 function ActivityPilihCRM({ crmList = [], formData, handleChange }) {
   const [selectedCrm, setSelectedCrm] = useState("");
@@ -22,26 +24,21 @@ function ActivityPilihCRM({ crmList = [], formData, handleChange }) {
     <div className="d-crm mt-4">
       {/* Select CRM */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <label className="md:col-span-3 block text-sm font-medium text-gray-700 text-right">
+        <Label className="md:col-span-3 block text-sm font-medium text-gray-700 text-right">
           CRM
-        </label>
+        </Label>
         <div className="md:col-span-9">
           <div className="grid grid-cols-12 gap-4">
             <div className="col-span-8">
-              <select
+              <Options
                 id="crm"
                 name="crm"
                 value={selectedCrm}
                 onChange={(e) => setSelectedCrm(e.target.value)}
                 className="block w-full rounded-md border border-gray-300 p-2 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm hover:border-sky-600"
-              >
-                <option value="">- Pilih data -</option>
-                {crmList.map((value) => (
-                  <option key={value.id} value={value.id}>
-                    {value.full_name}
-                  </option>
-                ))}
-              </select>
+                options={[{ value: "", label: "- Pilih data -" }]}
+              />
+                
             </div>
             <div className="col-span-4">
               <button

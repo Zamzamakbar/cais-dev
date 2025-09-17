@@ -1,4 +1,6 @@
+import { EllipsisVertical, MoveLeft, MoveRight, RedoDot, Save } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import BackButton from "../../../../shared/presentation/components/button/BackButton";
 
 function ActionCard({
   roleId,
@@ -22,7 +24,7 @@ function ActionCard({
         <div className="flex justify-between items-center border-b px-4 py-2">
           <h5 className="font-semibold">Action</h5>
           <button className="p-1 text-gray-500 hover:text-gray-700">
-            <i className="mdi mdi-dots-vertical text-xl"></i>
+            <EllipsisVertical size={16} />
           </button>
         </div>
 
@@ -34,7 +36,7 @@ function ActionCard({
               className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
             >
               <span className="mr-1">Update Data</span>
-              <i className="mdi mdi-content-save"></i>
+              <Save size={16} />
             </button>
           )}
 
@@ -44,7 +46,7 @@ function ActionCard({
               className="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700"
             >
               <span className="mr-1">Create Quotation</span>
-              <i className="mdi mdi-arrow-right"></i>
+              <MoveRight size={16} />
             </button>
           )}
 
@@ -54,7 +56,7 @@ function ActionCard({
               className="w-full bg-cyan-600 text-white py-2 rounded hover:bg-cyan-700"
             >
               <span className="mr-1">Create Activity</span>
-              <i className="mdi mdi-arrow-right"></i>
+             <MoveRight size={16} />
             </button>
           )}
           <button
@@ -62,23 +64,17 @@ function ActionCard({
             className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
           >
             <span className="mr-1">Update Data</span>
-            <i className="mdi mdi-content-save"></i>
+            <Save />
           </button>
           <button
             onClick={onTrack}
             className="w-full bg-yellow-500 text-white py-2 rounded hover:bg-yellow-600"
           >
             <span className="mr-1">Track Activity</span>
-            <i className="mdi mdi-debug-step-over"></i>
+            <RedoDot/>
           </button>
 
-          <button
-            onClick={() => navigate("/leads")}
-            className="w-full bg-gray-500 text-white py-2 rounded hover:bg-gray-600"
-          >
-            <span className="mr-1">Kembali</span>
-            <i className="mdi mdi-arrow-left"></i>
-          </button>
+          <BackButton className="w-full justify-center" />
 
           <hr className="my-2" />
 

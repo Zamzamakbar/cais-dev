@@ -2,8 +2,17 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   * {
     font-family: 'Poppins', sans-serif;
   }
+
+  @theme {
+    --color-secondary: #90a1b9;
+    --color-text: #6a7282;
+    --color-background: #f9fafb;
+    --color-background-dark: #364153;
+    --color-border: #e5e7eb;
+    --color-border-dark: #4b5563;}
 }

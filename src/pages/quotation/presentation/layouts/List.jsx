@@ -10,7 +10,7 @@ function QuotationList() {
   const quotations = useQuotationData();
 
   return (
-    <div className="">
+    <div>
       <h1 className="text-2xl font-semibold text-gray-900 dark:text-gray-100">Quotation</h1>
       <div className="text-sm text-gray-600 dark:text-amber-500 select-none mb-6">Sales / Quotation</div>
       <QuotationFilter />

@@ -1,9 +1,11 @@
+
 import React from "react";
 import { useParams } from "react-router-dom";
 import LeadsInfoSection from "../components/LeadsInfoSection";
 import ActionCard from "../components/ActionCard";
 import LeadsActivityCard from "../components/LeadsActivityCard";
 import useDummyActivity from "../../hooks/useDummyActivities";
+import CustomerActivity from "../components/CustomerActivity";
 
 function ActivityView() {
   const { activities, loading, error } = useDummyActivity();
@@ -48,26 +50,9 @@ function ActivityView() {
             <LeadsInfoSection leads={activity.leads} data={activity} />
 
             <hr className="my-6" />
-            <h6 className="text-xl font-semibold text-gray-800">2. Customer Activity</h6>
-
-            {activity.tipe === "Telepon" && (
-              <div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Tanggal</label>
-                    <input type="text" value={activity.tgl_activity || ""} className="form-input" readOnly />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">Sales</label>
-                    <input type="text" value={activity.nama_sales || ""} className="form-input" readOnly />
-                  </div>
-                </div>
-                <div className="mt-4">
-                  <label className="block text-sm font-medium text-gray-700">Keterangan</label>
-                  <textarea value={activity.keterangan || ""} rows="3" className="form-textarea" readOnly />
-                </div>
-              </div>
-            )}
+            
+            {/* ✅ Gunakan komponen CustomerActivity */}
+            <CustomerActivity data={activity} />
           </div>
         </div>
 

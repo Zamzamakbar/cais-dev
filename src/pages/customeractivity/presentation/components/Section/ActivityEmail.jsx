@@ -1,13 +1,15 @@
 import React from "react";
+import Label from "../../../../../shared/presentation/components/Label";
+import InputField from "../../../../../shared/presentation/components/Input";
 
 function ActivityEmail({ formData, onOpenEmailModal ,handleChange }) {
   return (
     <>
     <div className="mt-4">
-        <label className="block text-sm font-medium text-gray-700">
+        <Label className="block text-sm font-medium text-gray-700">
           Tanggal <span className="text-red-500">*</span>
-        </label>
-        <input
+        </Label>
+        <InputField
           type="date"
           name="tgl_realisasi_telepon"
           value={formData.tgl_realisasi_telepon || ""}
@@ -16,10 +18,10 @@ function ActivityEmail({ formData, onOpenEmailModal ,handleChange }) {
         />
       </div>
       <div className="mt-4">
-        <label className="block text-sm font-medium text-gray-700">
+        <Label className="block text-sm font-medium text-gray-700">
           Email Penerima <span className="text-red-500">*</span>
-        </label>
-        <input
+        </Label>
+        <InputField
           type="email"
           name="email"
           value={formData.email_leads}
