@@ -3,13 +3,13 @@ import InputField from "../../../../../shared/presentation/components/Input";
 import Label from "../../../../../shared/presentation/components/Label";
 import Options from "../../../../../shared/presentation/components/Option";
 import OptionSearch from "../../../../../shared/presentation/components/OptionSearch"; 
+import BpjsTable from "../table/Bpjstable";
 
 const QuotationStep5 = () => {
-  const [nominalAsuransi, setNominalAsuransi] = useState("");
+  
   const [jenisPerusahaan, setJenisPerusahaan] = useState("");
   const [kategoriPerusahaan, setKategoriPerusahaan] = useState("");
   const [resiko, setResiko] = useState("");
-  const [kesehatan, setKesehatan] = useState("");
 
   // Opsi banyak untuk Jenis Perusahaan (gunakan OptionSearch)
   const jenisPerusahaanOptions = [
@@ -70,16 +70,13 @@ const QuotationStep5 = () => {
   }, [jenisPerusahaan]);
 
   // Opsi untuk Kesehatan
-  const kesehatanOptions = [
-    { value: "bpjs", label: "BPJS" },
-    { value: "asuransi kesehatan swasta", label: "Asuransi Kesehatan Swasta" },
-  ];
+  
 
   return (
     <form className="space-y-5">
       {/* Grid Inputs */}
       <div className="flex items-center gap-4">
-        <div className="w-130">
+        <div className="w-120">
           <Label htmlFor="jenis-perusahaan" text="Jenis Perusahaan (Berdasarkan BPJS)" />
           <div className="relative">
             <OptionSearch
@@ -94,7 +91,7 @@ const QuotationStep5 = () => {
           </div>
         </div>
 
-        <div className="w-135 ml-6">
+        <div className="w-120 ml-2">
           <Label htmlFor="kategori-perusahaan" text="Kategori Perusahaan" />
           <Options
             id="kategori-perusahaan"
@@ -125,75 +122,12 @@ const QuotationStep5 = () => {
       <div>
         <Label text="Detail Program" />
 
-        <div className="overflow-hidden rounded-lg border border-gray-600">
-          <table className="w-full text-center text-slate-800">
-            <thead>
-              <tr className="bg-green-100 border-b border-gray-600 text-sm font-semibold">
-                <th rowSpan={2} className="py-3 px-4">
-                  NO
-                </th>
-                <th rowSpan={2} className="py-3 px-4 border-x border-gray-600 align-middle">
-                  POSISI
-                </th>
-                <th colSpan={4} className="py-3 px-4">
-                  BPJS
-                </th>
-                <th rowSpan={2} className="py-3 px-4 border-x border-gray-600 align-middle">
-                  KESEHATAN
-                </th>
-                <th rowSpan={2} className="py-3 px-4 align-middle">
-                  NOMINAL ASURANSI KESEHATAN SWASTA
-                </th>
-              </tr>
-              <tr className="border-t border-gray-600 text-xs bg-gray-100 font-semibold text-slate-800">
-                <th className="py-2 px-3">JKK</th>
-                <th className="py-2 px-3 border-x border-gray-600">JKM</th>
-                <th className="py-2 px-3 border-x border-gray-600">JHT</th>
-                <th className="py-2 px-3">JP</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-t border-gray-600 text-sm text-gray-600">
-                <td className="py-4 px-4">1</td>
-                <td className="py-4 px-4 border-x border-gray-600">Account Payable Clerk</td>
-                {["jkk", "jkm", "jht", "jp"].map((bpjs) => (
-                  <td key={bpjs} className="py-4 px-3 border-x border-gray-600">
-                    <InputField
-                      type="checkbox"
-                      width="w-4"
-                      height="h-4"
-                      
-                    />
-                  </td>
-                ))}
-                <td className="border-x border-gray-600 text-center">
-                  <Options
-                    id="kesehatan"
-                    value={kesehatan}
-                    onChange={(e) => setKesehatan(e.target.value)}
-                    className="rounded-lg"
-                    options={kesehatanOptions}
-                    width="w-60"
-                    placeHolder="Pilih Kesehatan"
-                  />
-                </td>
-                <td>
-                  <InputField
-                    type="rupiah"
-                    className="rounded-lg"
-                    width="w-70"
-                    value={nominalAsuransi}
-                    onChange={(e) => setNominalAsuransi(e.target.value)}
-                    disabled={kesehatan === "bpjs"} // Disabled jika BPJS dipilih
-                  />
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="overflow-hidden rounded-lg border border-gray-300">
+          <BpjsTable />
         </div>
       </div>
 
-      <p className="text-orange-500 text-xs mt-2">
+      <p className="text-orange-500 dark:text-amber-400 text-xs mt-2">
         *Program BPJS selain 4 program membutuhkan persetujuan
       </p>
     </form>

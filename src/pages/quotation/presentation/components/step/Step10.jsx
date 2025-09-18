@@ -4,6 +4,7 @@ import InputField from "../../../../../shared/presentation/components/Input";
 import Options from "../../../../../shared/presentation/components/Option";
 import OptionSearch from "../../../../../shared/presentation/components/OptionSearch";
 import ModalAddItem from "../Modal/AddItemModal";
+import { Plus } from "lucide-react";
 
 const QuotationStep10 = () => {
   const [hargaItem, setHargaItem] = useState("");
@@ -45,7 +46,7 @@ const QuotationStep10 = () => {
     <form>
       {/* Section Kunjungan */}
       <div className="space-y-3">
-        <p className="text-center text-gray-600 text-sm sm:text-md font-semibold mb-4 sm:mb-6">
+        <p className="text-center text-gray-600 text-lg dark:text-white font-semibold mb-4 sm:mb-6">
           Kunjungan Tim Operasional , CRM dan Training
         </p>
 
@@ -66,11 +67,11 @@ const QuotationStep10 = () => {
             placeHolder="jumlah kunjungan"
             className="col-span-1 md:col-span-2 rounded-l-lg w-full"
           />
-          <div className="col-span-1 md:col-span-2 border border-gray-200 px-2 py-1 sm:px-3 sm:py-2 text-xs sm:text-sm text-gray-600 text-center">
+          <div className="col-span-1 md:col-span-2 dark:bg-gray-100 border border-gray-200 px-2 py-1 sm:px-3 sm:py-2 text-sm text-gray-600 dark:text-gray-700 text-center">
             Kali Dalam 1
           </div>
           <Options
-            className="col-span-1 md:col-span-2 rounded-r-lg w-full"
+            className="col-span-2 rounded-r-lg min-w-[100px]"
             placeHolder="Pilih Masa"
             options={[
               { value: "bulan", label: "Bulan" },
@@ -80,7 +81,7 @@ const QuotationStep10 = () => {
           <InputField
             type="text"
             placeHolder="keterangan"
-            className="col-span-1 md:col-span-3 rounded-lg w-full ml-0 md:ml-2"
+            className="col-span-3 rounded-lg w-full ml-0 md:ml-5"
           />
         </div>
 
@@ -101,12 +102,11 @@ const QuotationStep10 = () => {
             placeHolder="jumlah kunjungan"
             className="col-span-1 md:col-span-2 rounded-l-lg w-full"
           />
-          <div className="col-span-1 md:col-span-2 border border-gray-200 px-2 py-1 sm:px-3 sm:py-2 text-xs sm:text-sm text-gray-600 text-center">
+          <div className="col-span-2 dark:bg-gray-100 border border-gray-200 px-3 py-2  text-gray-600 dark:text-gray-700 text-center">
             Kali Dalam 1
           </div>
           <Options
-            className="col-span-2 md:col-span-3 rounded-r-lg"
-
+            className="rounded-r-lg min-w-[100px]"
             placeHolder="Pilih Masa"
             options={[
               { value: "bulan", label: "Bulan" },
@@ -116,7 +116,7 @@ const QuotationStep10 = () => {
           <InputField
             type="text"
             placeHolder="keterangan"
-            className="col-span-1 md:col-span-3 rounded-lg w-full ml-0 md:ml-2"
+            className="col-span-3 rounded-lg ml-5"
           />
         </div>
 
@@ -129,7 +129,7 @@ const QuotationStep10 = () => {
           />
           <Options
             id="training"
-            className="col-span-1 md:col-span-2 rounded-lg w-full"
+            className="col-span-2 rounded-lg min-w-[100px]"
             value={trainingOption}
             onChange={(e) => setTrainingOption(e.target.value)}
             placeHolder="Pilih Opsi"
@@ -146,14 +146,14 @@ const QuotationStep10 = () => {
                 placeHolder="Jumlah Training"
                 value={trainingCount}
                 onChange={(e) => setTrainingCount(e.target.value)}
-                className="col-span-1 md:col-span-2 rounded-l-lg w-full ml-0 md:ml-2"
+                className="col-span-2 rounded-l-lg w-full ml-5"
               />
-              <div className="col-span-1 md:col-span-2 border border-gray-200 rounded-r-lg px-2 py-1 sm:px-3 sm:py-2 ml-0 md:ml-2 text-xs sm:text-sm text-gray-600 text-center">
+              <div className="dark:bg-gray-100 col-span-2 border border-gray-200 rounded-r-lg  px-1 py-2 ml-3  text-gray-600 dark:text-gray-700 text-center">
                 Kali Dalam 1 Tahun
               </div>
               <button
                 type="button"
-                className="col-span-1 md:col-span-2 bg-blue-400 text-white text-xs sm:text-sm font-semibold rounded-lg w-full md:w-auto ml-0 md:ml-2 px-2 py-1 sm:px-4 sm:py-2 hover:bg-indigo-700"
+                className="col-span-1 md:col-span-2 dark:text-gray-100 bg-blue-400 dark:bg-blue-600 text-sm font-semibold rounded-lg w-full md:w-auto ml-0 md:ml-2 px-2 py-1 sm:px-4 sm:py-2 hover:bg-blue-500"
               >
                 ISI TRAINING
               </button>
@@ -161,25 +161,23 @@ const QuotationStep10 = () => {
           )}
 
           {trainingOption === "ada" && (
-            <div className="text-sm sm:text-md text-slate-800 mt-2 col-span-1 md:col-span-12">
-              List Training
-            </div>
+            <Label className="mt-2 col-span-12" text="List Training"/>
           )}
         </div>
       </div>
 
       <hr className="border-gray-200 my-3" />
       <div>
-        <div className="text-center text-gray-600 text-sm sm:text-md font-semibold mb-2 sm:mb-3">
+        <div className="text-center text-lg font-semibold mb-3 dark:text-white">
           Over Head Cost
         </div>
-        <div className="flex flex-col sm:flex-row items-end mx-auto gap-2 sm:gap-4 mb-4 px-2 sm:px-4">
+        <div className="flex flex-col sm:flex-row items-end mx-auto gap-4 mb-4 px-2 sm:px-4">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="bg-yellow-400 text-white rounded-lg py-1 sm:py-2 px-4 sm:px-10 w-full sm:w-auto flex items-center justify-center hover:bg-yellow-500 text-xs sm:text-sm"
+            className="bg-yellow-400 dark:bg-yellow-600 text-white rounded-lg py-2 px-10 w-auto flex items-center justify-center hover:bg-yellow-500 "
           >
-            Item Baru +
+            Item Baru <Plus  size={15}/>
           </button>
           <div className="flex-1 w-full sm:w-auto">
             <Label htmlFor="nama-item" text="Nama Item" />
@@ -214,21 +212,21 @@ const QuotationStep10 = () => {
           </div>
         </div>
 
-        <div className="text-center">
+        <div className="flex justify-center">
           <button
             type="button"
-            className="bg-sky-500 text-white text-xs sm:text-sm font-bold rounded-lg py-1 sm:py-2.5 px-4 sm:px-10 w-full sm:w-auto hover:bg-sky-600"
+            className="bg-sky-500 dark:bg-sky-600 dark:text-gray-100 font-semibold rounded-lg py-2 px-4 sm:px-10 flex items-center  w-auto hover:bg-sky-700"
           >
-            TAMBAH DATA <span className="ml-1">+</span>
+            TAMBAH DATA <span className="inline-flex items-center"><Plus size={15} /></span>
           </button>
         </div>
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden border border-gray-600 rounded-lg mt-4 sm:mt-6">
+      <div className="overflow-hidden border border-gray-300 rounded-lg mt-6">
         <table className="w-full">
           <thead>
-            <tr className="bg-green-100 text-gray-600 font-semibold text-xs sm:text-sm text-center">
+            <tr className="bg-green-100 divide-x divide-gray-300 dark:bg-green-800 text-gray-600 dark:text-gray-100 text-center">
               <th className="px-1 sm:px-2 py-1 sm:py-2">AKSI</th>
               <th className="px-1 sm:px-2 py-1 sm:py-2">NAMA BARANG</th>
               <th className="px-1 sm:px-2 py-1 sm:py-2">JENIS BARANG</th>
@@ -238,7 +236,7 @@ const QuotationStep10 = () => {
             </tr>
           </thead>
           <tbody>
-            <tr className="bg-green-200 font-semibold text-xs sm:text-sm text-gray-600">
+            <tr className="bg-green-200 font-semibold text-sm text-gray-600">
               <td colSpan="4" className="px-1 sm:px-2 py-1 sm:py-2 text-end">
                 TOTAL
               </td>

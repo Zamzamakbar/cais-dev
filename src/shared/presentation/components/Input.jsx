@@ -47,7 +47,7 @@ function InputField({
         onChange={handleChange}
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
-        className={`${width} ${height} ${className} border border-gray-300 px-3 py-2 shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+        className={`${width} ${height} ${className} border border-gray-300 px-3 py-2 dark:bg-gray-100 shadow-sm text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
         rows="3"
       />
     );
@@ -66,7 +66,7 @@ function InputField({
         onChange={handleChange}
         readOnly={mode === "readonly"}
         disabled={propDisabled || mode === "disabled"}
-        className={`${width} ${height} ${className} border border-gray-300 shadow-sm text-gray-700 dark:text-gray-500 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+        className={`${width} ${height} ${className} border border-gray-300 shadow-sm text-gray-700 dark:text-gray-500 dark:bg-gray-100 placeholder-gray-400 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
       />
     );
   }
@@ -77,7 +77,7 @@ function InputField({
       <div className={`overflow-hidden shadow-md ${width} ${className}`}>
         <label
           htmlFor={id}
-          className={`flex items-center gap-2 px-4 py-2 border-2 border-dashed shadow-sm border-gray-600 cursor-pointer bg-gray-50 hover:bg-gray-100 text-sm text-gray-600 ${className}`}
+          className={`flex items-center gap-2 px-4 py-2 border-2 border-dashed shadow-sm border-gray-600 cursor-pointer bg-gray-50 dark:bg-gray-100 hover:bg-gray-100 text-sm text-gray-600 ${className}`}
         >
           <Upload className="w-4 h-4 text-blue-500" />
           <span>{value ? value.split("\\").pop() : "Pilih File"}</span>

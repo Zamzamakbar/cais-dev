@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import InputField from "../../../../../shared/presentation/components/Input";
 import Label from "../../../../../shared/presentation/components/Label";
 import Options from "../../../../../shared/presentation/components/Option";
+import SchedulePlan from "../table/SchedulePlan";
 
 
 const QuotationStep2 = () => {
@@ -75,7 +76,7 @@ const QuotationStep2 = () => {
     <>
       <form className="space-y-6">
         <div className="flex items-center gap-4">
-          <div className="w-130">
+          <div className="w-120">
             <Label htmlFor="mulai-kontrak" text="Mulai Kontrak" />
             <InputField
               type="date"
@@ -86,7 +87,7 @@ const QuotationStep2 = () => {
               onChange={(e) => setStartDate(e.target.value)}
             />
           </div>
-          <div className="w-130 ml-5">
+          <div className="w-120 ml-5">
             <Label htmlFor="kontrak-selesai" text="Kontrak Selesai" />
             <InputField
               type="date"
@@ -100,7 +101,7 @@ const QuotationStep2 = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="w-130">
+          <div className="w-120">
             <Label htmlFor="evaluasi-kontrak" text="Evaluasi Kontrak" />
             <Options
               id="evaluasi-kontrak"
@@ -115,7 +116,7 @@ const QuotationStep2 = () => {
               ]}
             />
           </div>
-          <div className="w-130 ml-5">
+          <div className="w-120 ml-5">
             <Label htmlFor="durasi-kerjasama" text="Durasi Kerjasama" />
             <InputField
               type="text"
@@ -128,7 +129,7 @@ const QuotationStep2 = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="w-130">
+          <div className="w-120">
             <Label htmlFor="tanggal-penempatan" text="Tanggal Penempatan" />
             <InputField
               type="date"
@@ -137,7 +138,7 @@ const QuotationStep2 = () => {
               placeholder="dd/mm/yyyy"
             />
           </div>
-          <div className="w-130 ml-5">
+          <div className="w-120 ml-5">
             <Label htmlFor="durasi-kontrak-karyawan" text="Durasi Kontrak Karyawan" />
             <Options
               id="durasi-kontrak-karyawan"
@@ -154,7 +155,7 @@ const QuotationStep2 = () => {
           </div>
         </div>
         <div className="flex items-center gap-4">
-          <div className="w-80">
+          <div className="w-75">
             <Label htmlFor="evaluasi-karyawan" text="Evaluasi Karyawan" />
             <Options
               id="evaluasi-karyawan"
@@ -169,7 +170,7 @@ const QuotationStep2 = () => {
               ]}
             />
           </div>
-          <div className="w-87 ml-5">
+          <div className="w-75 ml-5">
             <Label htmlFor="hari-kerja" text="Hari Kerja" />
             <Options
               id="hari-kerja"
@@ -182,7 +183,7 @@ const QuotationStep2 = () => {
               ]}
             />
           </div>
-          <div className="w-85 ml-5">
+          <div className="w-75 ml-5">
             <Label htmlFor="jam-kerja" text="Jam Kerja" />
             <Options
               id="jam-kerja"
@@ -209,34 +210,11 @@ const QuotationStep2 = () => {
       </form>
 
       <div className="overflow-hidden border rounded-lg mt-6">
-        <table className="w-full border border-gray-200 text-gray-600 text-sm">
-          <thead className="bg-green-100 border-b border-gray-200 font-semibold text-center">
-            <tr>
-              <th className="py-2 px-3">NO.</th>
-              <th className="py-2 px-3 border-x border-gray-600">SCHEDULE PLAN</th>
-              <th className="py-2 px-3">PERIODE</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              "Cut Off",
-              "Crosscheck Absensi",
-              "Pengiriman Invoice",
-              "Perkiraan Invoice Diterima Pelanggan",
-              "Rilis Payroll / Gaji",
-            ].map((item, index) => (
-              <tr key={index} className="border-t border-gray-600">
-                <td className="py-2 px-3 text-center">{index + 1}</td>
-                <td className="py-2 px-3 border-x border-gray-600">{item}</td>
-                <td className="py-2 px-3"></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <SchedulePlan />  
       </div>
 
       <div className="flex items-start mt-6 gap-4">
-        <div className="w-130">
+        <div className="w-120">
           <Label htmlFor="top-invoice" text="Top Invoice" />
           <Options
             id="top-invoice"
@@ -301,7 +279,7 @@ const QuotationStep2 = () => {
             *TOP invoice lebih dari 7 hari membutuhkan approval dari direksi
           </p>
         </div>
-        <div className="w-130 ml-5">
+        <div className="w-120 ml-5">
           <Label htmlFor="cuti" text="Cuti" />
           <Options
             id="cuti"

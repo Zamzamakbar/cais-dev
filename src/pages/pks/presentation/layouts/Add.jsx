@@ -2,6 +2,8 @@ import { useState } from "react";
 import Label from "../../../../shared/presentation/components/Label";
 import InputField from "../../../../shared/presentation/components/Input";
 import Options from "../../../../shared/presentation/components/Option";
+import Container from "../../../../shared/presentation/frameworks/Container";
+import SiteList from "../components/table/SiteList";
 
 const PksAdd =() => {
   const [formData, setFormData] = useState({
@@ -31,15 +33,15 @@ const PksAdd =() => {
   };
 
   return (
-    <div className=" mx-auto bg-gray-50 dark:bg-gray-600 p-6 rounded-xl shadow-lg mb-6">
-      <h2 className="text-lg font-semibold mb-2 dark:text-white">Form PKS Baru</h2>
-      <h3 className="text-center text-gray-600 dark:text-white font-medium mb-6">
-        PKS <br /> Pilih SPK Untuk Dijadikan PKS
-      </h3>
+    <Container>
+      <h2 className="text-xl font-semibold mb-2 dark:text-white">Form PKS Baru</h2>
+      <div className="text-center text-lg text-gray-600 dark:text-white font-medium mb-6">
+        PKS <br /> <span className="text-sm">Pilih SPK Untuk Dijadikan PKS</span>
+      </div>
 
       {/* Section Customer */}
       <div className="grid grid-cols-2 gap-4 mb-6">
-        <div>
+        <div> 
           <Label text={<>Leads / Customer <span className="text-red-500">*</span></>} />
             
           
@@ -47,13 +49,12 @@ const PksAdd =() => {
             <InputField
               type="text"
               name="leads"
-              value={formData.leads}
               onChange={handleChange}
               className="flex-1 rounded-l-lg "
             />
             <button
               type="button"
-              className="bg-sky-400 text-white px-2 py-2 rounded-r-lg text-sm"
+              className="bg-sky-400 text-white px-2 py-2 rounded-r-lg "
             >
                CARI LEADS / CUSTOMER
             </button>
@@ -87,9 +88,7 @@ const PksAdd =() => {
           <Options
             
             name="loyalty"
-            
-
-            
+             
           />
         </div>
 
@@ -105,32 +104,9 @@ const PksAdd =() => {
       </div>
 
       {/* List Site */}
-      <h4 className="font-semibold mb-2 text-center">List Site</h4>
+      <h4 className="font-semibold mb-2 text-center dark:text-white">List Site</h4>
       <div className="overflow-hidden border border-gray-400 rounded-lg">
-      <table className="w-full mb-6 text-xs ">
-        <thead className="bg-gray-300">
-          <tr>
-            <th className="p-2">✔</th>
-            <th className="p-2 text-left">SPK</th>
-            <th className="p-2 text-left">Nama Site</th>
-            <th className="p-2 text-left">Kota</th>
-            <th className="p-2 text-left">Penempatan</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr className="border-t border-gray-400">
-            <td className="p-2 text-center">
-              <InputField type="checkbox" width="w-3" height="" defaultChecked />
-            </td>
-            <td className="p-2">SPK/SN/AAASW-062025-00001</td>
-            <td className="p-2">Sanggar Metro - Security - KOTA BANDUNG</td>
-            <td className="p-2">KOTA BANDUNG</td>
-            <td className="p-2">
-              Jl. Sanggar Kencana 10 no 21, jatisari, Bandung
-            </td>
-          </tr>
-        </tbody>
-      </table>
+          <SiteList />
       </div>
 
       {/* Crosscheck Data */}
@@ -202,7 +178,7 @@ const PksAdd =() => {
           BUAT PKS →
         </button>
       </div>
-    </div>
+    </Container>
   );
 }
 export default PksAdd;

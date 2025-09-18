@@ -40,13 +40,16 @@ const QuotationStep6 = () => {
   };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-md">
       {products.map((product, index) => (
         <div
           key={index}
-          className={`border border-gray-600 rounded-lg p-6 flex flex-col items-center ${
-            selectedProducts.includes(product.name) ? "border-indigo-500 bg-indigo-50" : ""
+          className={` border rounded-lg p-6 flex flex-col items-center transition-all duration-300 cursor-pointer ${
+            selectedProducts.includes(product.name)
+              ? "border-indigo-500 bg-indigo-50 dark:bg-gray-400"
+              : "border-gray-600 dark:border-gray-300 dark:bg-gray-800 "
           }`}
+          onClick={() => handleCheckboxChange(product.name)} // Klik di seluruh area
         >
           <img
             alt={product.alt}
@@ -55,10 +58,11 @@ const QuotationStep6 = () => {
             width="80"
             src={product.img}
           />
-          <p className="text-center text-gray-600 text-md ">
+          <p className={`text-center font-semibold 
+          ${selectedProducts.includes(product.name)?"text-gray-900 dark:text-gray-700": "text-gray-600 dark:text-gray-100"} `}>
             {product.name}
           </p>
-          <p className="text-center text-gray-600 text-md  mt-1">
+          <p className={`text-center   ${selectedProducts.includes(product.name)?"text-gray-900 dark:text-gray-700": "text-gray-600 dark:text-gray-100"}  mt-1`}>
             Harga : {product.price}
           </p>
           <InputField
@@ -67,7 +71,7 @@ const QuotationStep6 = () => {
             height="h-4"
             value={product.name}
             checked={selectedProducts.includes(product.name)}
-            onChange={() => handleCheckboxChange(product.name)}
+            onChange={() => handleCheckboxChange(product.name)} // Tetap fungsional untuk checkbox
             className="mt-3 border border-gray-300 rounded-lg cursor-pointer"
           />
         </div>

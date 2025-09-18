@@ -41,7 +41,7 @@ function OptionSearch({ id, name, value, options = [], placeHolder = "Pilih data
         onClick={() => setIsOpen(!isOpen)}
         placeholder={placeHolder}
         readOnly={!isOpen}
-        className={`${width} ${className} border border-gray-300 py-2 px-3 text-gray-600 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer`}
+        className={`${width} ${className} border border-gray-300 py-2 px-3 text-gray-600 dark:bg-gray-100 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer`}
       />
       {isOpen && (
         <ul className="absolute z-10 w-full bg-white border border-gray-300 mt-1 max-h-60 overflow-y-auto rounded-lg shadow-lg overflow-hidden">

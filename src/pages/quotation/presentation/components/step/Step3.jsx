@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import InputField from "../../../../../shared/presentation/components/Input";
 import Label from "../../../../../shared/presentation/components/Label";
 import OptionSearch from "../../../../../shared/presentation/components/OptionSearch"; // Asumsi nama file OptionSearch.jsx
+import HeadCountTable from "../table/HeadCount";
 
 const QuotationStep3 = () => {
   const [selectedPosition, setSelectedPosition] = useState("");
@@ -25,7 +26,7 @@ const QuotationStep3 = () => {
     <>
       <form className="">
         <div className="flex items-center gap-4">
-          <div className="w-130">
+          <div className="w-120">
             <Label htmlFor="position" text="Nama Posisi/Jabatan Karyawan" />
             <OptionSearch
               id="position"
@@ -37,7 +38,7 @@ const QuotationStep3 = () => {
               onChange={(e) => setSelectedPosition(e.target.value)}
             />
           </div>
-          <div className="w-130 ml-5">
+          <div className="w-120 ml-5">
             <Label htmlFor="headcount" text="Jumlah Headcount" />
             <InputField
               type="number"
@@ -59,33 +60,8 @@ const QuotationStep3 = () => {
         </button>
       </div>
 
-      <div className="overflow-hidden border rounded-lg border-gray-600">
-        <table className="w-full text-slate-800 text-sm">
-          <thead>
-            <tr className="border-b border-gray-600 bg-green-100 text-center font-semi-bold">
-              <th className="py-3 md:text-left md:px-6">KEBUTUHAN</th>
-              <th className="py-3 md:text-left md:px-6 border-x border-gray-600">NAMA POSISI/JABATAN KARYAWAN</th>
-              <th className="py-3 md:px-6 border-x border-gray-600">JUMLAH HEADCOUNT</th>
-              <th className="py-3 md:px-6">AKSI</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr className="border-t border-gray-600">
-              <td className="py-4 text-center md:text-left md:px-6 font-normal uppercase">LABOUR SUPPLY</td>
-              <td className="py-4 text-center md:text-left md:px-6 font-normal">Account Payable Clerk</td>
-              <td className="py-4 text-center md:px-6 font-normal">5</td>
-              <td className="py-4 text-center md:px-6">
-                <button
-                  type="button"
-                  className="bg-red-500 hover:bg-red-600 text-white rounded-md px-3 py-1"
-                  aria-label="Delete row"
-                >
-                  <i className="fas fa-trash"></i>
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div className="overflow-hidden border rounded-lg border-gray-300">
+        <HeadCountTable />
       </div>
     </>
   );

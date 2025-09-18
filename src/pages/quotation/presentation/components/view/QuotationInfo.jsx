@@ -1,4 +1,6 @@
 import React from "react";
+import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
+import SchedulePlan from "../table/SchedulePlan";
 
 const QuotationInfo = () => {
   // Data di-hardcode di dalam komponen
@@ -19,52 +21,52 @@ const QuotationInfo = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6  text-sm">
+    <>
       <div className="space-y-6">
-        
-        <div  className="space-y-2 ">
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50  transition-colors ">
+
+        <div  className="space-y-2 text-gray-900">
+          <div className="grid grid-cols-12 items-center py-2   transition-colors ">
             <div className="col-span-2 font-medium text-gray-600">Dibuat Oleh</div>
-            <div className="col-span-5 text-gray-800">: {data.dibuatOleh}</div>
+            <div className="col-span-5 ">: {data.dibuatOleh}</div>
             <div className="col-span-2 font-medium text-gray-600">Dibuat Tanggal</div>
-            <div className="col-span-3 text-gray-800">: {data.dibuatTanggal}</div>
+            <div className="col-span-3 ">: {data.dibuatTanggal}</div>
           </div>
           
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50 rounded-lg transition-colors">
+          <div className="grid grid-cols-12 items-center py-2  rounded-lg transition-colors">
             <div className="col-span-2  font-medium text-gray-600">Jumlah Site</div>
-            <div className="col-span-5 text-gray-800">: {data.jumlahSite}</div>
+            <div className="col-span-5 ">: {data.jumlahSite}</div>
              <div className="col-span-2  font-medium text-gray-600">Jenis Kontrak</div>
-            <div className="col-span-3 text-gray-800">: {data.jenisKontrak}</div>
+            <div className="col-span-3 ">: {data.jenisKontrak}</div>
           </div>
           
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50 rounded-lg transition-colors">
+          <div className="grid grid-cols-12 items-center py-2  rounded-lg transition-colors">
             <div className="col-span-2 font-medium text-gray-600">Mulai Kontrak</div>
-            <div className="col-span-5 text-gray-800">: {data.mulaiKontrak}</div>
+            <div className="col-span-5 ">: {data.mulaiKontrak}</div>
             <div className="col-span-2 font-medium text-gray-600">Kontrak Selesai</div>
-            <div className="col-span-3 text-gray-800">: {data.kontrakSelesai}</div>
+            <div className="col-span-3 ">: {data.kontrakSelesai}</div>
           </div>
           
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50 rounded-lg transition-colors">
+          <div className="grid grid-cols-12 items-center py-2  rounded-lg transition-colors">
             <div className="col-span-2  font-medium text-gray-600">Durasi Kerjasama</div>
-            <div className="col-span-5 text-gray-800">: {data.durasiKerjasama}</div>
+            <div className="col-span-5 ">: {data.durasiKerjasama}</div>
             <div className="col-span-2  font-medium text-gray-600">Evaluasi Kontrak</div>
-            <div className="col-span-3 text-gray-800">: {data.evaluasiKontrak}</div>
+            <div className="col-span-3 ">: {data.evaluasiKontrak}</div>
           </div>
           
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50 rounded-lg transition-colors">
+          <div className="grid grid-cols-12 items-center py-2  rounded-lg transition-colors">
             <div className="col-span-2  font-medium text-gray-600">Durasi Kontrak Karyawan</div>
-            <div className="col-span-5 text-gray-800">: {data.durasiKontrakKaryawan}</div>
+            <div className="col-span-5 ">: {data.durasiKontrakKaryawan}</div>
             <div className="col-span-2 font-medium text-gray-600">Evaluasi Karyawan</div>
-            <div className="col-span-3 text-gray-800">: {data.evaluasiKaryawan}</div>
+            <div className="col-span-3 ">: {data.evaluasiKaryawan}</div>
           </div>
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50 rounded-lg transition-colors">
+          <div className="grid grid-cols-12 items-center py-2  rounded-lg transition-colors">
             <div className="col-span-2  font-medium text-gray-600">Penempatan</div>
-            <div className="col-span-5 text-gray-800">: {data.penempatan}</div>
+            <div className="col-span-5 ">: {data.penempatan}</div>
             <div className="col-span-2 font-medium text-gray-600">Tanggal Penempatan</div>
-            <div className="col-span-3 text-gray-800">: {data.tanggalPenempatan}</div>
+            <div className="col-span-3 ">: {data.tanggalPenempatan}</div>
           </div>
           
-          <div className="grid grid-cols-12 items-center py-2 hover:bg-slate-50 rounded-lg transition-colors">
+          <div className="grid grid-cols-12 items-center py-2  rounded-lg transition-colors">
             <div className="col-span-2 w-40 font-medium text-gray-600">TOP Invoice</div>
             <div className="col-span-10 text-orange-600 font-semibold">: {data.topInvoice}</div>
           </div>
@@ -74,49 +76,26 @@ const QuotationInfo = () => {
         {/* TOP Invoice */}
         <div className="rounded-lg border border-gray-300 overflow-hidden">
     
-          <table className="w-full  ">
-            <thead className="bg-gray-100 text-gray-700 border-b border-gray-400 text-center">
-              <tr>
-                <th className="px-3 py-2 ">No.</th>
-                <th className="px-3 py-2 ">Schedule Plan</th>
-                <th className="px-3 py-2 ">Periode</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-300">
-              {[
-                ["1", "Cut Off", "Tanggal 21 - 20"],
-                ["2", "Crosscheck Absensi", "Tanggal 21 - 23"],
-                ["3", "Pengiriman Invoice", "Tanggal 23 - 25"],
-                ["4", "Invoice Diterima Pelanggan", "Tanggal 24 - 25"],
-                ["5", "Rilis Payroll", "Tanggal 1 bulan berikutnya"],
-              ].map(([no, plan, periode]) => (
-                <tr key={no} className="hover:bg-gray-50 text-center">
-                  <td className="px-3 py-2 ">{no}</td>
-                  <td className="px-3 py-2 border-x border-gray-300">{plan}</td>
-                  <td className="px-3 py-2 ">{periode}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <SchedulePlan />
         </div>
 
         {/* Bottom Grid */}
         <div className="grid md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-lg shadow-sm border border-gray-300 p-4">
+          <div className="bg-white dark:bg-gray-200 dark:text-gray-900 rounded-lg shadow-sm border border-gray-300 p-4">
             <h3 className="font-semibold  mb-3">Customer Details</h3>
             <p className=" font-semibold">Trial Developer</p>
-            <p className="text-xs text-gray-600">Customer ID: AAAAE</p>
-            <div className="mt-3 text-xs text-gray-700">
+            <p className="text-xs text-gray-600 dark:text-gray-700">Customer ID: AAAAE</p>
+            <div className="mt-3 text-xs text-gray-700 dark:text-gray-800 ">
               <p>CRM: Muhammad Brian Adam R</p>
               <p>RO: Edi Bintoro</p>
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-300 p-4">
+          <div className="bg-white dark:bg-gray-200 rounded-lg shadow-sm border border-gray-300 p-4">
             <h3 className="font-semibold  mb-3">Informasi Approval</h3>
             <div className="overflow-hidden border border-gray-300 rounded-lg">
-            <table className="w-full text-xs  ">
-              <thead className="bg-gray-100">
+            <table className="w-full text-xs dark:bg-gray-100">
+              <thead className="bg-gray-100 dark:bg-gray-300 ">
                 <tr>
                   <th className=" px-2 py-1">No.</th>
                   <th className=" px-2 py-1">Jabatan</th>
@@ -139,7 +118,7 @@ const QuotationInfo = () => {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow-sm border border-gray-300 p-4">
+          <div className="bg-white dark:bg-gray-200 rounded-lg shadow-sm border border-gray-300 p-4">
             <h3 className="font-semibold  mb-3">Aplikasi Pendukung</h3>
             <p className="">HadiriQu</p>
           </div>
@@ -169,7 +148,7 @@ const QuotationInfo = () => {
         </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

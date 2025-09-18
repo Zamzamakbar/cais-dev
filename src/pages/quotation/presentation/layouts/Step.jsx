@@ -14,6 +14,7 @@ import QuotationStep10 from "../components/step/Step10";
 import QuotationStep11 from "../components/step/Step11";
 import QuotationStep12 from "../components/step/Step12";
 import { useNavigate } from "react-router-dom";
+import Container from "../../../../shared/presentation/frameworks/Container";
 
 function QuotationStep() {
   const navigate = useNavigate();
@@ -58,20 +59,20 @@ function QuotationStep() {
 
   return (
     
-      <div className="bg-white  rounded-xl shadow-md flex flex-col md:flex-row overflow-hidden">
+      <Container className="flex flex-col md:flex-row overflow-x-auto">
         {/* Sidebar sinkron dengan step */}
         <SidebarStep currentStep={currentStep} />
 
         <div className="flex-1 p-8 flex flex-col">
           {/* Header */}
           <div className="text-center mb-8">
-            <p className="text-gray-600 font-semibold text-sm md:text-base uppercase">
+            <p className="text-gray-600 font-semibold text-sm md:text-base dark:text-white uppercase">
               {`${stepTitles[currentStep]}`}
             </p>
-            <p className="text-gray-600 text-sm md:text-base mt-2">
+            <p className="text-gray-600 text-sm md:text-base mt-2 dark:text-white">
               Leads/Customer : PT Surabaya Mokko Indonesia
             </p>
-            <p className="text-gray-600 text-sm md:text-base mt-2">pt tes</p>
+            <p className="text-gray-600 text-sm md:text-base dark:text-white mt-2">pt tes</p>
           </div>
 
           {/* Step content dengan animasi */}
@@ -240,7 +241,7 @@ function QuotationStep() {
               <button
                 type="button"
                 onClick={nextStep}
-                className="bg-indigo-500 text-white font-semibold px-12 py-2 rounded-xl hover:bg-indigo-700 flex items-center gap-2 ml-auto"
+                className="bg-indigo-500 dark:bg-indigo-400 text-white font-semibold px-12 py-2 rounded-xl hover:bg-indigo-700 flex items-center gap-2 ml-auto"
               >
                 NEXT<i className="fas fa-arrow-right ml-1"></i>
               </button>
@@ -256,7 +257,7 @@ function QuotationStep() {
             )}
           </div>
         </div>
-      </div>
+      </Container>
     
   );
 }

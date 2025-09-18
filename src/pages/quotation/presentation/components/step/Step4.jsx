@@ -63,18 +63,18 @@ const QuotationStep4 = () => {
 
   return (
     <>
-      <h2 className="text-center text-gray-600 font-semibold text-lg mb-6">
+      <h2 className="text-center text-gray-600 dark:text-white font-semibold text-lg mb-6">
         Upah
       </h2>
 
       <form>
         {/* Pilihan UMK & Custom */}
-        <div className="flex justify-center gap-4">
+        <div className="flex justify-center gap-2">
           {/* UMK */}
           <label
             htmlFor="umk"
             className={`w-100 h-40 rounded-lg p-6 flex flex-col items-center cursor-pointer border 
-              ${selectedOption === "umk" ? "border-blue-500" : "border-gray-200 hover:border-gray-300"}`}
+              ${selectedOption === "umk" ? "border-blue-500 dark:bg-gray-400" : "border-gray-200 hover:border-gray-300 dark:bg-gray-700"}`}
           >
             <input
               type="radio"
@@ -85,12 +85,12 @@ const QuotationStep4 = () => {
               onChange={() => setSelectedOption("umk")}
             />
             <span
-              className={`font-semibold text-sm mb-1 ${selectedOption === "umk" ? "text-gray-700" : "text-gray-600"}`}
+              className={`font-semibold text-sm mb-1 ${selectedOption === "umk" ? "text-gray-700" : "text-gray-600 dark:text-gray-100"}`}
             >
               UMK
             </span>
-            <span className="text-slate-800 text-xs mb-1">KABUPATEN TAPIN</span>
-            <span className="text-gray-600 font-semibold text-base mb-3">
+            <span className={ `${selectedOption === "umk" ? "dark:text-gray-700": " dark:text-gray-100"} text-slate-800 text-xs mb-1`}>KABUPATEN TAPIN</span>
+            <span className={ `${selectedOption === "umk" ? "dark:text-gray-700": " dark:text-gray-100"} text-gray-600 dark:text-gray-100 font-semibold text-base mb-3`}>
               3.282.812
             </span>
             <span
@@ -108,7 +108,7 @@ const QuotationStep4 = () => {
           <label
             htmlFor="custom"
             className={`w-100 h-40 rounded-lg p-13 flex flex-col items-center cursor-pointer border 
-              ${selectedOption === "custom" ? "border-blue-500" : "border-gray-200 hover:border-gray-300"}`}
+              ${selectedOption === "custom" ? "border-blue-500 dark:bg-gray-400" : "border-gray-200 hover:border-gray-300 dark:bg-gray-700"}`}
           >
             <input
               type="radio"
@@ -119,7 +119,7 @@ const QuotationStep4 = () => {
               onChange={() => setSelectedOption("custom")}
             />
             <span
-              className={`font-semibold text-sm mb-1 ${selectedOption === "custom" ? "text-gray-700" : "text-gray-600"}`}
+              className={`font-semibold text-sm mb-1 ${selectedOption === "custom" ? "dark:text-gray-700": " dark:text-gray-100"} text-slate-800`}
             >
               Custom
             </span>
@@ -138,8 +138,8 @@ const QuotationStep4 = () => {
 
         {/* Jika Custom tampilkan input upah */}
         {selectedOption === "custom" && (
-          <div className="flex items-start gap-4 mt-6 mb-2">
-            <div className="w-130">
+          <div className="flex items-start gap-2 mt-6 mb-2">
+            <div className="w-120">
               <Label htmlFor="masukkan-upah" text="Masukkan Upah" />
               <InputField
                 type="rupiah"
@@ -152,7 +152,7 @@ const QuotationStep4 = () => {
                 *Gaji dibawah UMK membutuhkan persetujuan
               </p>
             </div>
-            <div className="w-135 ml-6">
+            <div className="w-120 ml-6">
               <Label htmlFor="hitungan-upah" text="Hitungan Upah" />
               <Options
                 id="hitungan-upah"
@@ -164,8 +164,8 @@ const QuotationStep4 = () => {
           </div>
         )}
 
-        <div className={`flex items-start gap-4 ${selectedOption === "umk" ? "mt-5" : ""}`}>
-          <div className="w-130">
+        <div className={`flex items-start gap-2 ${selectedOption === "umk" ? "mt-5" : ""}`}>
+          <div className="w-120">
             <Label htmlFor="manajemen-fee" text="Manajemen Fee" />
             <Options
               id="manajemen-fee"
@@ -174,7 +174,7 @@ const QuotationStep4 = () => {
               className="rounded-lg"
             />
           </div>
-          <div className="w-135 ml-6">
+          <div className="w-120 ml-6">
             <Label htmlFor="persentase" text="Persentase" />
             <div className="flex">
               <InputField
@@ -191,8 +191,8 @@ const QuotationStep4 = () => {
             </p>
           </div>
         </div>
-        <div className="flex items-center mt-2 gap-4">
-          <div className="w-130">
+        <div className="flex items-center mt-2 gap-2">
+          <div className="w-120">
             <Label htmlFor="ada-ppn" text="Ada PPN ?" />
             <Options
               id="ada-ppn"
@@ -205,7 +205,7 @@ const QuotationStep4 = () => {
             />
           </div>
           {adaPPN === "Ada" && (
-            <div className="w-135 ml-6">
+            <div className="w-120 ml-6">
               <Label htmlFor="hitungan-ppn" text="Hitungan PPN & PPh" />
               <Options
                 id="hitungan-ppn"
@@ -217,8 +217,8 @@ const QuotationStep4 = () => {
             </div>
           )}
         </div>
-        <div className="flex items-center mt-5 gap-4">
-          <div className="w-130">
+        <div className="flex items-center mt-5 gap-2">
+          <div className="w-120">
             <Label htmlFor="tunjangan-hari-raya" text="Tunjangan Hari Raya" />
             <Options
               id="tunjangan-hari-raya"
@@ -231,7 +231,7 @@ const QuotationStep4 = () => {
             />
           </div>
           {tunjanganHariRaya === "Ada" && (
-            <div className="w-135 ml-5">
+            <div className="w-120 ml-5">
               <Label htmlFor="provisi-ditagihkan-1" text="Provisi / Ditagihkan" />
               <Options
                 id="provisi-ditagihkan-1"
@@ -243,8 +243,8 @@ const QuotationStep4 = () => {
             </div>
           )}
         </div>
-        <div className="flex items-center mt-5 gap-4">
-          <div className="w-130">
+        <div className="flex items-center mt-5 gap-2">
+          <div className="w-120">
             <Label htmlFor="kompensasi" text="Kompensasi" />
             <Options
               id="kompensasi"
@@ -257,7 +257,7 @@ const QuotationStep4 = () => {
             />
           </div>
           {kompensasi === "Ada" && (
-            <div className="w-135 ml-5">
+            <div className="w-120 ml-5">
               <Label htmlFor="provisi-ditagihkan-2" text="Provisi / Ditagihkan" />
               <Options
                 id="provisi-ditagihkan-2"
@@ -269,8 +269,8 @@ const QuotationStep4 = () => {
             </div>
           )}
         </div>
-        <div className="flex items-center mt-5 gap-4">
-          <div className="w-63">
+        <div className="flex items-center mt-5 gap-2">
+          <div className="w-55">
             <Label
               htmlFor="tunjangan-hari-libur-nasional"
               text="Tunjangan Hari Libur Nasional"
@@ -286,7 +286,7 @@ const QuotationStep4 = () => {
             />
           </div>
           {tunjanganHariLibur === "Ada" && (
-            <div className="w-63 ml-3">
+            <div className="w-55 ml-3">
               <Label htmlFor="normatif-flat-1" text="Normatif / Flat" />
               <Options
                 id="normatif-flat-1"
@@ -301,7 +301,7 @@ const QuotationStep4 = () => {
           )}
           {normatifFlatLibur === "Flat" && tunjanganHariLibur === "Ada" && (
             <>
-              <div className="w-64 ml-3">
+              <div className="w-55 ml-3">
                 <Label
                   htmlFor="nominal-t-hari-libur-nasional"
                   text="Nominal T. Hari Libur Nasional"
@@ -315,7 +315,7 @@ const QuotationStep4 = () => {
                   onChange={(e) => setNominalHariLibur(e.target.value)}
                 />
               </div>
-              <div className="w-63 ml-3">
+              <div className="w-55 ml-3">
                 <Label htmlFor="jenis-bayar-1" text="Jenis Bayar" />
                 <Options
                   id="jenis-bayar-1"
@@ -328,8 +328,8 @@ const QuotationStep4 = () => {
             </>
           )}
         </div>
-        <div className="flex items-center mt-5 gap-4">
-          <div className="w-85">
+        <div className="flex items-center mt-5 gap-2">
+          <div className="w-70">
             <Label htmlFor="lembur" text="Lembur" />
             <Options
               id="lembur"
@@ -343,7 +343,7 @@ const QuotationStep4 = () => {
           </div>
           {lembur === "Ada" && (
             <>
-              <div className="w-85 ml-5">
+              <div className="w-70 ml-5">
                 <Label htmlFor="provisi-ditagihkan-3" text="Provisi/Ditagihkan" />
                 <Options
                   id="provisi-ditagihkan-3"
@@ -353,7 +353,7 @@ const QuotationStep4 = () => {
                   className="rounded-lg"
                 />
               </div>
-              <div className="w-85 ml-5">
+              <div className="w-70 ml-5">
                 <Label htmlFor="normatif-flat-2" text="Normatif / Flat" />
                 <Options
                   id="normatif-flat-2"
@@ -369,8 +369,8 @@ const QuotationStep4 = () => {
           )}
         </div>
         {normatifFlatLembur === "Flat" && lembur === "Ada" && (
-          <div className="flex items-center mt-5 gap-4">
-            <div className="w-85">
+          <div className="flex items-center mt-5 gap-2">
+            <div className="w-70">
               <Label htmlFor="jenis-bayar-2" text="Jenis Bayar" />
               <Options
                 id="jenis-bayar-2"
@@ -382,7 +382,7 @@ const QuotationStep4 = () => {
                 onChange={(e) => setJenisBayarLembur(e.target.value)}
               />
             </div>
-            <div className="w-85 ml-5">
+            <div className="w-70 ml-5">
               <Label htmlFor="nominal-lembur" text="Nominal Lembur" />
               <InputField
                 type="rupiah"
@@ -394,7 +394,7 @@ const QuotationStep4 = () => {
               />
             </div>
             {jenisBayarLembur === "Per Jam" && (
-              <div className="w-85 ml-5">
+              <div className="w-70 ml-5">
                 <Label htmlFor="jumlah-jam" text="Jumlah Jam" />
                 <div className="flex">
                   <InputField

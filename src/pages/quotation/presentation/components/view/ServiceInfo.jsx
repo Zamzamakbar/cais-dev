@@ -1,4 +1,5 @@
 import React from "react";
+import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
 
 const ServiceInfo = () => {
   const data = {
@@ -28,7 +29,7 @@ const ServiceInfo = () => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 text-sm">
+    <>
       <div className="space-y-2">
         {/* Grid utama */}
         <div className="grid grid-cols-12 gap-y-5">
@@ -122,7 +123,7 @@ const ServiceInfo = () => {
           ADMIN ACC ( {data.adminAcc} )
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

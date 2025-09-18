@@ -1,3 +1,4 @@
+import Container from "@mui/material/Container";
 import React, { createContext, useState, useEffect, useContext } from "react";
 
 export const ThemeContext = createContext();
@@ -34,5 +35,6 @@ export const useTheme = () => {
   if (!context) {
     throw new Error("useTheme must be used within a ThemeProvider");
   }
+  
   return context;
 };

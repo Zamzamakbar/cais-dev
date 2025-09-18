@@ -98,9 +98,9 @@ const QuotationStep9 = () => {
     <>
       {/* Form */}
       <form className="max-w-full space-y-6" onSubmit={(e) => e.preventDefault()}>
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+        <div className="grid  grid-cols-12 gap-4 items-end">
           {/* Nama Barang */}
-          <div className="sm:col-span-5">
+          <div className="col-span-4">
             <Label htmlFor="namaBarang" text="Nama Barang" />
             <OptionSearch
               id="namaBarang"
@@ -114,7 +114,7 @@ const QuotationStep9 = () => {
           </div>
 
           {/* Harga */}
-          <div className="sm:col-span-2">
+          <div className="col-span-3">
             <Label htmlFor="harga" text="Harga" />
             <InputField
               type="text"
@@ -127,7 +127,7 @@ const QuotationStep9 = () => {
           </div>
 
           {/* Jumlah */}
-          <div className="sm:col-span-2">
+          <div className="col-span-2">
             <Label htmlFor="jumlah" text="Jumlah" />
             <InputField
               type="text"
@@ -140,11 +140,11 @@ const QuotationStep9 = () => {
           </div>
 
           {/* Masa Pakai */}
-          <div className="sm:col-span-3 flex items-end">
+          <div className="col-span-3 flex items-end">
             <div className="flex-1">
               <Label htmlFor="masaPakai" text="Masa Pakai" />
               <InputField
-                type="text"
+                type="number"
                 id="masaPakai"
                 value={formData.masaPakai}
                 onChange={handleChange}
@@ -153,7 +153,7 @@ const QuotationStep9 = () => {
               />
             </div>
             <div>
-              <span className="inline-block border border-gray-300 rounded-r-lg bg-white py-2 px-4 text-sm text-gray-600">
+              <span className="inline-block border border-gray-300 rounded-r-lg bg-white py-2 px-3 text-sm text-gray-600">
                 Bulan
               </span>
             </div>
@@ -165,7 +165,7 @@ const QuotationStep9 = () => {
           <button
             type="button"
             onClick={handleAdd}
-            className="bg-sky-400 hover:bg-sky-500 text-white font-semibold text-xs rounded-lg py-2 px-10 flex items-center space-x-1"
+            className="bg-sky-400 dark:bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs rounded-lg py-2 px-10 flex items-center space-x-1"
           >
             <span>TAMBAH DATA</span>
             <span className="text-lg font-semibold">+</span>
@@ -173,23 +173,23 @@ const QuotationStep9 = () => {
         </div>
       </form>
 
-      <div className="overflow-hidden rounded-lg border border-gray-600 mt-10">
+      <div className="overflow-hidden rounded-lg border border-gray-300 mt-10">
         <table className="w-full text-slate-800">
           <thead>
-            <tr className="bg-green-100 font-semibold text-sm text-center border-b border-gray-600">
+            <tr className="bg-green-100 dark:bg-green-800 dark:text-gray-100 font-semibold divide-x divide-gray-300 text-center border-b border-gray-300">
               <th className="py-3 px-4">NAMA BARANG</th>
-              <th className="py-3 px-4 border-x border-gray-600">Jenis BARANG</th>
+              <th className="py-3 px-4 ">Jenis BARANG</th>
               <th className="py-3 px-4">HARGA/UNIT</th>
-              <th className="py-3 px-4 border-x border-gray-600">JUMLAH</th>
+              <th className="py-3 px-4 ">JUMLAH</th>
               <th className="py-3 px-4">MASA PAKAI</th>
-              <th className="py-3 px-4 border-x border-gray-600">JUMLAH PERTAHUN</th>
-              <th className="py-3 px-4 border-x border-gray-600">TOTAL</th>
+              <th className="py-3 px-4 ">JUMLAH PERTAHUN</th>
+              <th className="py-3 px-4 ">TOTAL</th>
               <th className="py-3 px-4">Aksi</th>
             </tr>
           </thead>
           <tbody>
             {items.map((item, index) => (
-              <tr key={index} className="border border-gray-600">
+              <tr key={index} className="border border-gray-300">
                 <td className="py-3 px-4">{item.namaBarang}</td>
                 <td className="py-3 px-4">{item.namaBarang}</td>
                 <td className="py-3 px-4">{formatRupiah(item.harga)}</td>
@@ -209,7 +209,7 @@ const QuotationStep9 = () => {
               </tr>
             ))}
 
-            <tr className="bg-green-100 text-gray-600 font-semibold text-sm">
+            <tr className="bg-green-100 dark:bg-green-800 text-gray-600 dark:text-gray-100 font-semibold text-sm">
               <td className="py-3 px-4 text-right" colSpan="7">
                 TOTAL
               </td>
@@ -218,10 +218,10 @@ const QuotationStep9 = () => {
           </tbody>
           <tfoot>
             <tr>
-              <td colSpan="7" className="text-right text-sm text-gray-600 py-2 px-3">
+              <td colSpan="7" className="dark:bg-green-800 text-right text-sm text-gray-600 dark:text-gray-100 py-2 px-3">
                 {formatRupiah(grandTotal)}
               </td>
-              <td></td>
+              <td className="dark:bg-green-800"></td>
             </tr>
           </tfoot>
         </table>

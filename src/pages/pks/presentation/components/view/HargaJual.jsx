@@ -37,19 +37,19 @@ const HargaJualPks = () => {
 
 
     return (
-        <div className="bg-white rounded-xl shadow-lg border border-gray-300 overflow-hidden text-slate-800 text-sm">
+        <div className="bg-white dark:bg-gray-200 rounded-xl shadow-lg border border-gray-300 overflow-hidden text-slate-800 text-sm">
             {/* HEADER */}
-            <div className="bg-green-200 text-center font-semibold  py-2">
+            <div className="bg-green-200 dark:bg-green-800 dark:text-gray-100 text-center font-semibold  py-2">
                 HARGA JUAL SECURITY
             </div>
-            <div className="bg-green-100 text-center text-xs py-2 border-b border-gray-300">
+            <div className="bg-green-100 dark:bg-green-800 dark:text-gray-100 text-center text-xs py-2 border-b border-gray-300">
                 AKADEMI SEKRETARIS MARSUDI (ASM) SANTA MARIA ( PROVISI = 12 ) – MIGRASI-ASM SANTA MARIA SECURITY KOTA SEMARANG
             </div>
 
             {/* TABLE */}
             <div className="overflow-x-auto">
                 <table className="w-full">
-                    <thead className="bg-green-200 text-center text-xs uppercase">
+                    <thead className="bg-green-200 dark:bg-green-800 dark:text-gray-100 text-center uppercase">
                         <tr>
                             <th className="px-4 py-2">Structure</th>
                             <th className="px-4 py-2"></th>
@@ -71,7 +71,7 @@ const HargaJualPks = () => {
                                 <tr>
                                     <td
                                         colSpan="4"
-                                        className="bg-green-200  px-4 py-2 text-slate-800 border-t border-gray-300"
+                                        className="bg-green-200 dark:bg-gray-300  px-4 py-2 text-slate-800 border-t border-gray-300"
                                     >
                                         {section.section}
                                     </td>

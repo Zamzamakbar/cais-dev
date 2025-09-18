@@ -9,29 +9,29 @@ const GpmPks = () => {
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-gray-300 overflow-hidden text-slate-800 text-sm">
+    <div className="bg-white dark:bg-gray-200 rounded-xl shadow-lg border border-gray-300 overflow-hidden text-slate-800 text-sm">
       <table className="w-full ">
         {/* Header */}
-        <thead>
-          <tr className="bg-green-100 text-slate-800 font-semibold">
-            <th className="px-4 py-2 text-left">KETERANGAN</th>
-            <th className="px-4 py-2 text-center">HPP</th>
-            <th className="px-4 py-2 text-center">HARGA JUAL</th>
+        <thead className="bg-green-100 dark:bg-green-800 dark:text-gray-100 text-center border-b border-gray-300 text-gray-800 text-center ">
+          <tr className="divide-x divide-gray-300">
+            <th className="px-4 py-2 ">KETERANGAN</th>
+            <th className="px-4 py-2 ">HPP</th>
+            <th className="px-4 py-2 ">HARGA JUAL</th>
           </tr>
         </thead>
 
         {/* Body */}
-        <tbody>
+        <tbody className="divide-y divide-gray-300">
           {data.map((row, idx) => (
             <tr
               key={idx}
-              className={`border-b border-gray-200 ${
-                row.bold ? "font-semibold text-slate-800" : ""
+              className={` divide-x divide-gray-300 ${
+                row.bold ? "font-semibold" : ""
               }`}
             >
               <td className="px-4 py-2">{row.label}</td>
-              <td className="px-4 py-2 text-right">{row.hpp}</td>
-              <td className="px-4 py-2 text-right">{row.hargaJual}</td>
+              <td className="px-4 py-2 ">{row.hpp}</td>
+              <td className="px-4 py-2 ">{row.hargaJual}</td>
             </tr>
           ))}
         </tbody>
