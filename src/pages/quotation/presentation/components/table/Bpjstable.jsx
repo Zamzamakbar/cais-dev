@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import InputField from "../../../../../shared/presentation/components/Input";
-import Options from "../../../../../shared/presentation/components/Option";
+import InputField from "../../../../../shared/presentation/components/field/Input";
+import Options from "../../../../../shared/presentation/components/option/Option";
 import Table from "@mui/material/Table";
 
 const BpjsTable = () => {

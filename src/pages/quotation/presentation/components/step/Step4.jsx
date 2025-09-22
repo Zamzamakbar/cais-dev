@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Label from "../../../../../shared/presentation/components/Label"
-import InputField from "../../../../../shared/presentation/components/Input";
-import Options from "../../../../../shared/presentation/components/Option";
+import Label from "../../../../../shared/presentation/components/text/Label"
+import InputField from "../../../../../shared/presentation/components/field/Input";
+import Options from "../../../../../shared/presentation/components/option/Option";
 
 const QuotationStep4 = () => {
   const [selectedOption, setSelectedOption] = useState("umk");

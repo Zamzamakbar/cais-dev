@@ -1,19 +1,19 @@
-import AddActivity from "../../pages/customeractivity/presentation/layouts/add";
-import ListActivity from "../../pages/customeractivity/presentation/layouts/list";
-import ActivityView from "../../pages/customeractivity/presentation/layouts/view";
+import AddActivity from "../../pages/customer-activity/presentation/layouts/add";
+import ListActivity from "../../pages/customer-activity/presentation/layouts/list";
+import ActivityView from "../../pages/customer-activity/presentation/layouts/view";
 
 
 const ActivityRoutes = [
   {
-    path: "/Customer-Activity",
+    path: "/customer-activity",
     element: <ListActivity/>,
   },
   {
-    path: "/Customer-Activity/Add",
+    path: "/customer-activity/Add",
     element: <AddActivity/>,
   },
   {
-  path: "/Customer-Activity/view/:nomor",
+  path: "/customer-activity/view/:nomor",
   element: <ActivityView/>,
 }
 

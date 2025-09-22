@@ -1,4 +1,3 @@
-import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
 
 function SKKerjasama(){
       const points = [

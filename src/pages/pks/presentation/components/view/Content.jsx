@@ -4,7 +4,7 @@ import HppPks from "./Hpp";
 import HargaJualPks from "./HargaJual";
 import GpmPks from "./Gpm";
 import AktifitasPks from "./Aktifitas";
-import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
+import ContainerContent from "../../../../../shared/presentation/components/container/Container";
 
 const Content = ({ activeTab }) => {
   return (

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import InputField from "../../../../../shared/presentation/components/Input";
-import Label from "../../../../../shared/presentation/components/Label";
-import OptionSearch from "../../../../../shared/presentation/components/OptionSearch"; // Asumsi nama file OptionSearch.jsx
+import InputField from "../../../../../shared/presentation/components/field/Input";
+import Label from "../../../../../shared/presentation/components/text/Label";
+import OptionSearch from "../../../../../shared/presentation/components/option/OptionSearch"; 
 import HeadCountTable from "../table/HeadCount";
 
 const QuotationStep3 = () => {

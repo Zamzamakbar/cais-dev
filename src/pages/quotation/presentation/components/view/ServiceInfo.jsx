@@ -1,5 +1,5 @@
 import React from "react";
-import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
+
 
 const ServiceInfo = () => {
   const data = {

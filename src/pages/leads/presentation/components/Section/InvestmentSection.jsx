@@ -1,4 +1,4 @@
-import Label from "../../../../../shared/presentation/components/Label";
+import Label from "../../../../../shared/presentation/components/text/Label";
 
 function InvestmentSection({ formData, onChange }) {
   return (

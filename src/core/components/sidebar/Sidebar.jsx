@@ -1,22 +1,32 @@
-// src/core/components/Sidebar/Sidebar.jsx
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Icon } from "@iconify/react";
 import SidebarItem from "./SidebarItem";
 import { useTheme } from "../../../shared/presentation/styles/ThemeProvider";
-
-const MENU_CONFIG = [
-  { path: "/quotation", icon: "material-symbols:receipt-long", label: "Quotation" },
-  { path: "/pks", icon: "material-symbols:handshake", label: "PKS" },
-  { path: "/leads", icon: "material-symbols:handshake", label: "leads" },
-  { path: "/spk", icon: "material-symbols:handshake", label: "SPK" },
-  { path: "/Customer-Activity", icon: "material-symbols:handshake", label: "Customer Activitty" },
-];
+import { MENU_CONFIG } from "../../config/MenuConfig";
 
 const Sidebar = () => {
   const { isDarkMode, toggleTheme } = useTheme();
-  const [isCollapsed, setIsCollapsed] = React.useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [expandedGroup, setExpandedGroup] = useState(null);
 
   const toggleSidebar = () => setIsCollapsed((prev) => !prev);
+  const toggleGroup = (label) => {
+    setExpandedGroup(expandedGroup === label ? null : label);
+  };
+
+  // Ref untuk mengukur tinggi sub-menu secara dinamis
+  const submenuRef = useRef(null);
+
+  // Hitung tinggi sub-menu setelah render
+  const [submenuHeight, setSubmenuHeight] = useState(0);
+
+  useEffect(() => {
+    if (submenuRef.current && expandedGroup) {
+      setSubmenuHeight(submenuRef.current.scrollHeight);
+    } else {
+      setSubmenuHeight(0);
+    }
+  }, [expandedGroup]);
 
   return (
     <aside
@@ -42,19 +52,59 @@ const Sidebar = () => {
               aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             >
               <Icon icon={isDarkMode ? "material-symbols:light-mode" : "material-symbols:dark-mode"} width={24} />
-            </button>)}
+            </button>
+          )}
         </div>
       </header>
       <nav className="mt-4">
-        {MENU_CONFIG.map((item) => (
-          <SidebarItem
-            key={item.path}
-            path={item.path}
-            icon={item.icon}
-            label={item.label}
-            isCollapsed={isCollapsed}
-          />
-        ))}
+        {MENU_CONFIG.map((item) =>
+          item.children ? (
+            <div key={item.label}>
+              <button
+                onClick={() => toggleGroup(item.label)}
+                className="flex items-center w-full px-4 py-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 focus:outline-none transition-colors"
+              >
+                <Icon icon={item.icon} width={24} className="mr-2" />
+                {!isCollapsed && item.label}
+                {!isCollapsed && (
+                  <Icon
+                    icon={expandedGroup === item.label ? "material-symbols:expand-less" : "material-symbols:expand-more"}
+                    width={20}
+                    className="ml-auto"
+                  />
+                )}
+              </button>
+              {!isCollapsed && (
+                <div
+                  ref={submenuRef}
+                  className="ml-6 space-y-1 overflow-hidden transition-all duration-150 ease-in-out origin-top"
+                  style={{
+                    maxHeight: expandedGroup === item.label ? `${submenuHeight}px` : "0px",
+                    transform: expandedGroup === item.label ? "translateY(0)" : "translateY(-10px)",
+                    transitionProperty: "max-height, transform",
+                  }}
+                >
+                  {item.children.map((child) => (
+                    <SidebarItem
+                      key={child.path}
+                      path={child.path}
+                      label={child.label}
+                      isCollapsed={isCollapsed}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+          ) : (
+            <SidebarItem
+              key={item.path}
+              path={item.path}
+              icon={item.icon}
+              label={item.label}
+              isCollapsed={isCollapsed}
+            />
+          )
+        )}
       </nav>
     </aside>
   );

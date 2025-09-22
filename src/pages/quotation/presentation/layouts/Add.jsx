@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import LeadsModal from "../components/modal/LeadsModal";
-import InputField from "../../../../shared/presentation/components/Input";
+import InputField from "../../../../shared/presentation/components/field/Input";
 import CariLeadsButton from "../components/button/CariLeads";
 import BuatQuotationButton from "../components/button/BuatQuotation";
 import BackButton from "../../../../shared/presentation/components/button/BackButton";
-import Options from "../../../../shared/presentation/components/Option";
-import Label from "../../../../shared/presentation/components/Label";
-import Container from "../../../../shared/presentation/frameworks/Container";
+import Options from "../../../../shared/presentation/components/option/Option";
+import Label from "../../../../shared/presentation/components/text/Label";
+import Container from "../../../../shared/presentation/components/container/Container";
 
 function QuotationAdd() {
     const [isModalOpen, setIsModalOpen] = useState(false);

@@ -1,5 +1,5 @@
 import React from "react";
-import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
+
 import SchedulePlan from "../table/SchedulePlan";
 
 const QuotationInfo = () => {

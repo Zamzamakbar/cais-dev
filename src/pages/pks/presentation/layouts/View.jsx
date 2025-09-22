@@ -12,7 +12,7 @@ import {
 import Content from "../components/view/Content";
 import Header from "../components/view/Header";
 import TabPanel from "../../../../shared/presentation/components/panel/Tab";
-import Container from "../../../../shared/presentation/frameworks/Container";
+import Container from "../../../../shared/presentation/components/container/Container";
 
 const PksView = () => {
   const [activeTab, setActiveTab] = useState("informasi-dasar");

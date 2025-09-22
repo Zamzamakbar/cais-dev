@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import Label from "../../../../../shared/presentation/components/Label";
-import Options from "../../../../../shared/presentation/components/Option";
+import Label from "../../../../../shared/presentation/components/text/Label";
+import Options from "../../../../../shared/presentation/components/option/Option";
 import Hpp from "../table/Hpp";
 import HargaJual from "../table/HargaJual";
 import Gpm from "../table/Gpm";

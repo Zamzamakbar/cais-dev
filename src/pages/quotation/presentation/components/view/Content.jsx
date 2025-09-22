@@ -3,7 +3,7 @@ import QuotationInfo from "./QuotationInfo";
 import ServiceInfo from "./ServiceInfo";
 import DetailHarga from "./DetailHarga";
 import SKKerjasama from "./SkKerjasama";
-import ContainerContent from "../../../../../shared/presentation/frameworks/ContainerContent";
+import ContainerContent from "../../../../../shared/presentation/components/container/Container";
 
 const Content = ({ activeTab }) => {
   return (

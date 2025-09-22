@@ -14,7 +14,7 @@ import QuotationStep10 from "../components/step/Step10";
 import QuotationStep11 from "../components/step/Step11";
 import QuotationStep12 from "../components/step/Step12";
 import { useNavigate } from "react-router-dom";
-import Container from "../../../../shared/presentation/frameworks/Container";
+import Container from "../../../../shared/presentation/components/container/Container";
 
 function QuotationStep() {
   const navigate = useNavigate();

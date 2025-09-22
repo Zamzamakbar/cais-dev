@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import Container from "../../../../shared/presentation/frameworks/Container";
+import Container from "../../../../shared/presentation/components/container/Container";
 import Header from "../components/view/Header";
 import Content from "../components/view/Content";
 import TabPanel from "../../../../shared/presentation/components/panel/Tab";

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Label from "../../../../../shared/presentation/components/Label";
-import InputField from "../../../../../shared/presentation/components/Input";
-import OptionSearch from "../../../../../shared/presentation/components/OptionSearch"; // Pastikan path benar
+import Label from "../../../../../shared/presentation/components/text/Label";
+import InputField from "../../../../../shared/presentation/components/field/Input";
+import OptionSearch from "../../../../../shared/presentation/components/option/OptionSearch"; // Pastikan path benar
 
 const QuotationStep9 = () => {
   const [formData, setFormData] = useState({

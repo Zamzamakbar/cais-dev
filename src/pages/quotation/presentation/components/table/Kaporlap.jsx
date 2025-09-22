@@ -1,4 +1,4 @@
-import InputField from "../../../../../shared/presentation/components/Input";
+import InputField from "../../../../../shared/presentation/components/field/Input";
 
 const Kaporlaptable = ({products, quantities, increment, decrement, handleManualInput, formatRupiah, total}) => {
     return (

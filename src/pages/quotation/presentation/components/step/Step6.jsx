@@ -1,5 +1,5 @@
 import { useState } from "react";
-import InputField from "../../../../../shared/presentation/components/Input";
+import InputField from "../../../../../shared/presentation/components/field/Input";
 
 const QuotationStep6 = () => {
   const products = [
