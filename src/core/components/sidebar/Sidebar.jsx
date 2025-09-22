@@ -7,6 +7,9 @@ import { useTheme } from "../../../shared/presentation/styles/ThemeProvider";
 const MENU_CONFIG = [
   { path: "/quotation", icon: "material-symbols:receipt-long", label: "Quotation" },
   { path: "/pks", icon: "material-symbols:handshake", label: "PKS" },
+  { path: "/leads", icon: "material-symbols:handshake", label: "leads" },
+  { path: "/spk", icon: "material-symbols:handshake", label: "SPK" },
+  { path: "/Customer-Activity", icon: "material-symbols:handshake", label: "Customer Activitty" },
 ];
 
 const Sidebar = () => {
