@@ -14,7 +14,15 @@ export const MENU_CONFIG = [
             {
                 label: "Kebutuhan",
                 path: "/master-data/kebutuhan",
-            }
+            },
+            {
+                label: "Position",
+                path: "/master-data/position",
+            },
+            {
+                label: "Training",
+                path: "/master-data/training",
+            },
         ]
 
     },

@@ -20,10 +20,6 @@ function EmailModal({ show, onClose, leadsData }) {
       return;
     }
 
-    // Logic untuk mengirim email ke backend
-    console.log('Mengirim email...', { subject, body, recipients: emails });
-
-    // Tutup modal setelah dikirim
     onClose();
   };
 

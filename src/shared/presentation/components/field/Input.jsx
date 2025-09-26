@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Upload } from "lucide-react";
-import InputFieldSkeleton from"../loader/skeleton/InputFieldSkeleton"
+import InputFieldSkeleton from "../loader/skeleton/InputFieldSkeleton";
 
 function InputField({
   type = "text",
@@ -10,7 +10,7 @@ function InputField({
   checked,
   placeHolder,
   width = "w-full",
-  height ,
+  height,
   defaultValue,
   className = "rounded-lg",
   disabled: propDisabled = false,
@@ -19,12 +19,28 @@ function InputField({
   ...props
 }) {
   const [value, setValue] = useState(initialValue || defaultValue || "");
+  console.log("InputField value:", value); // Debug nilai input
 
   useEffect(() => {
     if (initialValue !== undefined) {
-      setValue(initialValue);
+      if (type === "rupiah") {
+        setValue(formatRupiah(initialValue));
+      } else {
+        setValue(initialValue); // Gunakan nilai asli untuk type selain rupiah
+      }
     }
-  }, [initialValue]);
+  }, [initialValue, type]);
+
+  // Fungsi untuk memformat nilai menjadi format Rupiah
+  const formatRupiah = (value) => {
+    const numericValue = value.toString().replace(/\D/g, ""); // Hanya ambil angka
+    return numericValue ? parseInt(numericValue).toLocaleString("id-ID") : "";
+  };
+
+  // Fungsi untuk mendapatkan nilai mentah (tanpa format) dari input
+  const unformatRupiah = (formattedValue) => {
+    return formattedValue.replace(/\D/g, ""); // Hapus semua karakter non-angka
+  };
 
   const handleChange = (e) => {
     if (type === "checkbox") {
@@ -38,18 +54,23 @@ function InputField({
           },
         });
       }
-    } else {
-      const rawValue = e.target.value;
-      setValue(rawValue);
-
+    } else if (type === "rupiah") {
+      const rawInput = e.target.value.replace(/\D/g, ""); // Hanya ambil angka dari input
+      const formattedValue = formatRupiah(rawInput); // Format ulang ke Rupiah
+      setValue(formattedValue);
       if (onChange) {
         onChange({
           ...e,
           target: {
             ...e.target,
-            value: type === "rupiah" ? rawValue.replace(/\D/g, "") : rawValue,
+            value: rawInput, // Kirim nilai mentah (tanpa titik) ke onChange
           },
         });
+      }
+    } else {
+      setValue(e.target.value); // Gunakan nilai asli untuk type selain rupiah
+      if (onChange) {
+        onChange(e); // Kirim event asli
       }
     }
   };
@@ -75,15 +96,12 @@ function InputField({
   }
 
   if (type === "rupiah") {
-    const formattedValue = value
-      ? value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")
-      : "";
     return (
       <input
         type="text"
         id={id}
         name={name}
-        value={formattedValue}
+        value={value}
         placeholder={placeHolder || "Masukkan nominal"}
         onChange={handleChange}
         disabled={propDisabled}

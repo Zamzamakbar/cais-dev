@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom"; // Impor useLocation
+import React, { useState } from "react";
 import Table from "../../../../../shared/presentation/components/table/Table";
 import Button from "../../../../../shared/presentation/components/button/Button";
 import { Eye, PlusCircle, Trash2 } from "lucide-react";
@@ -12,6 +11,7 @@ import Subtitle from "../../../../../shared/presentation/components/text/Subtitl
 
 function ListJenisPerusahaan() {
   const {
+    columns,
     data,
     formData,
     selectedId,
@@ -19,62 +19,35 @@ function ListJenisPerusahaan() {
     handleDelete,
     handleInputChange,
     handleSubmit,
+    resetForm,
     loading,
   } = useJenisPerusahaan();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isViewMode, setIsViewMode] = useState(false);
 
-  const handleViewWithModal = (rowIndex) => {
-    handleView(rowIndex);
+  const handleViewWithModal = async (rowIndex) => {
+    setIsViewMode(true);
+    await handleView(rowIndex); // Tunggu hingga handleView selesai
     setIsModalOpen(true);
   };
 
   const handleOpenModal = () => {
+    resetForm();
+    setIsViewMode(false);
     setIsModalOpen(true);
   };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
+    setIsViewMode(false);
+    resetForm();
   };
-
-  const columns = [
-    { header: "Nama", key: "nama" },
-    { header: "Resiko", key: "resiko" },
-    { header: "Dibuat Tanggal", key: "created_at" },
-    { header: "Dibuat Oleh", key: "created_by" },
-    {
-      header: "Actions",
-      cellRenderer: (row, { onView, onDelete, rowIndex }) => (
-        <div className="flex justify-center space-x-2">
-          <Button
-            onClick={() => handleViewWithModal(rowIndex)} // Gunakan handleViewWithModal
-            variant="aqua"
-            className="flex items-center"
-            size="md"
-            disabled={loading}
-          >
-            <Eye className="mr-1" size={15} />
-            View
-          </Button>
-          <Button
-            variant="danger"
-            size="md"
-            onClick={() => onDelete(rowIndex)}
-            className="flex items-center"
-            disabled={loading}
-          >
-            <Trash2 className="mr-1" size={15} />
-            Delete
-          </Button>
-        </div>
-      ),
-    },
-  ];
 
   return (
     <Container>
-      <Title />
-      <Subtitle />
+      <Title>Jenis Perusahaan</Title>
+      <Subtitle>Daftar Jenis Perusahaan</Subtitle>
       <div className="flex justify-end mt-6">
         <Button
           variant="success"
@@ -98,12 +71,13 @@ function ListJenisPerusahaan() {
 
       <Modal isOpen={isModalOpen} onClose={handleCloseModal}>
         <FormAddEdit
-          title={selectedId ? "Edit Jenis Perusahaan" : "Tambah Jenis Perusahaan"}
+          title={isViewMode ? "Lihat Jenis Perusahaan" : selectedId ? "Edit Jenis Perusahaan" : "Tambah Jenis Perusahaan"}
           formData={formData}
           onInputChange={handleInputChange}
           onSubmit={handleSubmit}
           onClose={handleCloseModal}
-          disabled={loading}
+          
+          isViewMode={isViewMode}
         />
       </Modal>
     </Container>

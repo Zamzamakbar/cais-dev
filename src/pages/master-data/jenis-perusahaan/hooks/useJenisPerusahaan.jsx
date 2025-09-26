@@ -1,31 +1,88 @@
-import { useState, useEffect } from "react";
-import { fetchJenisPerusahaan, updateJenisPerusahaan, createJenisPerusahaan, deleteJenisPerusahaan } from "../services/jenisPerusahaanService";
+import { useState, useEffect, useCallback } from "react";
+import { fetchJenisPerusahaan, updateJenisPerusahaan, createJenisPerusahaan, deleteJenisPerusahaan, fetchJenisPerusahaanById } from "../services/jenisPerusahaanService";
+import { getCurrentUser } from "../../../auth/services/authServices"
+import Button from "../../../../shared/presentation/components/button/Button";
+import { Eye, Trash2 } from "lucide-react";
 
 const useJenisPerusahaan = () => {
   const [data, setData] = useState([]);
-  const [formData, setFormData] = useState({ nama: "", resiko: "Rendah" });
+  const [formData, setFormData] = useState({ nama: "", resiko: "" }); // Inisialisasi default
   const [selectedId, setSelectedId] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        const response = await fetchJenisPerusahaan();
-        setData(response);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadData();
+  const columns = [
+    { header: "Nama", key: "nama" },
+    { header: "Resiko", key: "resiko" },
+    { header: "Dibuat Tanggal", key: "created_at" },
+    { header: "Dibuat Oleh", key: "created_by" },
+    {
+      header: "Actions",
+      cellRenderer: (row, { onView, onDelete, rowIndex }) => (
+        <div className="flex justify-center space-x-2">
+          <Button
+            onClick={() => onView(rowIndex)}
+            variant="aqua"
+            className="flex items-center"
+            size="md"
+            disabled={loading}
+          >
+            <Eye className="mr-1" size={15} />
+            View
+          </Button>
+          <Button
+            variant="danger"
+            size="md"
+            onClick={() => onDelete(rowIndex)}
+            className="flex items-center"
+            disabled={loading}
+          >
+            <Trash2 className="mr-1" size={15} />
+            Delete
+          </Button>
+        </div>
+      ),
+    },
+  ];
+
+  const loadData = useCallback(async () => {
+    try {
+      setLoading(true);
+      const response = await fetchJenisPerusahaan();
+      const sortedData = (response.data || []).sort((a, b) => 
+        new Date(b.created_at) - new Date(a.created_at)
+      );
+      setData(sortedData);
+      console.log("Sorted data:", sortedData);
+    } catch (error) {
+      console.error("Error fetching data:", error);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const handleView = (rowIndex) => {
-    const selectedItem = data[rowIndex];
-    setFormData({ nama: selectedItem.nama, resiko: selectedItem.resiko });
-    setSelectedId(selectedItem.id);
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const handleView = async (rowIndex) => {
+    const item = data[rowIndex];
+    setLoading(true);
+    try {
+      const response = await fetchJenisPerusahaanById(item.id);
+      const fetchData = response.data;
+      console.log("Fetched data:", fetchData);
+      const newFormData = {
+        nama: fetchData.nama,
+        resiko: fetchData.resiko, // Ubah ke lowercase
+      };
+      setFormData(newFormData);
+      console.log("Form data set:", newFormData);
+      setSelectedId(item.id);
+    } catch (error) {
+      console.error("Error fetching data by ID:", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleDelete = async (rowIndex) => {
@@ -34,8 +91,7 @@ const useJenisPerusahaan = () => {
       setLoading(true);
       try {
         await deleteJenisPerusahaan(item.id);
-        const newData = data.filter((_, index) => index !== rowIndex);
-        setData(newData);
+        await loadData();
       } catch (error) {
         console.error("Error deleting data:", error);
       } finally {
@@ -54,20 +110,22 @@ const useJenisPerusahaan = () => {
     setLoading(true);
     try {
       if (selectedId) {
-        const updatedItem = { id: selectedId, nama: formData.nama, resiko: formData.resiko };
-        const updatedData = await updateJenisPerusahaan(updatedItem);
-        setData(data.map((item) => (item.id === selectedId ? updatedData : item)));
+        const updatedItem = { id: selectedId, nama: formData.nama, resiko: formData.resiko , updated_at: new Date().toISOString().split("T")[0],
+          updated_by: getCurrentUser(),} // Gunakan nama pengguna };
+        await updateJenisPerusahaan(updatedItem);
+        await loadData();
       } else {
         const newItem = {
-          id: Date.now(), 
           nama: formData.nama,
           resiko: formData.resiko,
           created_at: new Date().toISOString().split("T")[0],
-          created_by: "Current User",
+          created_by: getCurrentUser(), // Gunakan nama pengguna
         };
-        const createdItem = await createJenisPerusahaan(newItem);
-        setData((prev) => [...prev, createdItem]);
+        await createJenisPerusahaan(newItem);
+        await loadData()
+        resetForm();
       }
+      
     } catch (error) {
       console.error("Error submitting data:", error);
     } finally {
@@ -75,7 +133,13 @@ const useJenisPerusahaan = () => {
     }
   };
 
+  const resetForm = () => {
+    setFormData({ nama: "", resiko: "" });
+    setSelectedId(null);
+  };
+
   return {
+    columns,
     data,
     formData,
     selectedId,
@@ -83,6 +147,7 @@ const useJenisPerusahaan = () => {
     handleDelete,
     handleInputChange,
     handleSubmit,
+    resetForm,
     loading,
   };
 };
