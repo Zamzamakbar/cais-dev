@@ -1,0 +1,23 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  * {
+    font-family: 'Inter', sans-serif;
+  }
+
+  @theme {
+    --color-primary: #000862;
+    --color-success: #7BE495;
+    --color-aqua: #00B7FF; 
+    --color-navy: #135080;
+    --color-gray-light: #E2E2E2;
+    --color-accent: #FAFAFA;
+    --color-danger: #F13235;
+    --color-accent-dark: #364153;
+    --color-border: #e5e7eb;
+    --color-border-dark: #4b5563;}
+}
