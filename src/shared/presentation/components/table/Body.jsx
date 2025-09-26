@@ -15,7 +15,7 @@ const TableBody = ({ columns, data, loading, currentData, onView, onDelete, inde
       key={currentData.length}
     >
       {loading ? (
-        <TableSkeleton columns={columns} itemsPerPage={10} />
+        <TableSkeleton columns={columns} itemsPerPage={8} />
       ) : currentData.length === 0 ? (
         <tr>
           <td colSpan={columns.length} className="px-4 py-6 text-center ">

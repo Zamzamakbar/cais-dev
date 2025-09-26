@@ -17,7 +17,15 @@ const Options = ({
   const dropdownRef = useRef(null);
   const [position, setPosition] = useState({ top: 0, left: 0 });
 
-  // Menangani klik di luar dropdown untuk menutup
+  // Sync selected with value prop
+  useEffect(() => {
+    console.log("Options: value prop:", value);
+    console.log("Options: options:", options);
+    const newSelected = String(value || ""); // Convert to string
+    setSelected(newSelected);
+  }, [value]);
+
+  // Handle click outside to close
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
@@ -33,7 +41,7 @@ const Options = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Memperbarui posisi dropdown sebelum rendering visual
+  // Update dropdown position before visual rendering
   useLayoutEffect(() => {
     const updatePosition = () => {
       if (triggerRef.current && open) {
@@ -45,7 +53,7 @@ const Options = ({
       }
     };
 
-    updatePosition(); // Update posisi saat pertama kali open
+    updatePosition();
     if (open) {
       window.addEventListener("scroll", updatePosition, true);
       return () => window.removeEventListener("scroll", updatePosition, true);
@@ -60,49 +68,55 @@ const Options = ({
     }
   };
 
-  // Render dropdown menggunakan portal
-  const renderDropdown = () => (
-    <ul
-      ref={dropdownRef}
-      className="absolute z-50 w-60 bg-white border border-gray-200 rounded-lg shadow-lg animate-fadeIn"
-      style={{
-        top: `${position.top}px`,
-        left: `${position.left}px`,
-        position: "fixed",
-      }}
-      id={id}
-    >
-      {options.map((opsi, index) => (
-        <li
-          key={index}
-          onClick={() => handleSelect(opsi.value)}
-          className="px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 cursor-pointer 
-                    first:rounded-t-lg last:rounded-b-lg transition-colors"
-        >
-          {opsi.label}
-        </li>
-      ))}
-    </ul>
-  );
+  const renderedLabel = selected
+    ? options.find((opsi) => opsi.value === value)?.label || 
+      options.find((opsi) => opsi.label === selected)?.label || 
+      selected 
+    : placeHolder;
+
+  console.log("Options: selected:", selected);
+  console.log("Options: rendered label:", renderedLabel);
 
   return (
     <div className={`relative ${width}`} ref={triggerRef}>
-      {/* Trigger */}
       <button
         type="button"
         onClick={() => setOpen(!open)}
         className={`${width} ${className} border border-gray-200 py-2 px-3 text-gray-700 text-sm shadow-sm bg-white dark:bg-gray-100
-        focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-300
-        transition-all duration-200 ease-in-out hover:bg-gray-50
-        flex items-center whitespace-nowrap overflow-hidden text-ellipsis`}
+          focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-300
+          transition-all duration-200 ease-in-out hover:bg-gray-50
+          flex items-center whitespace-nowrap overflow-hidden text-ellipsis`}
       >
-        {selected
-          ? options.find((opsi) => opsi.value === selected)?.label
-          : placeHolder}
+        {renderedLabel}
       </button>
-
-      {/* Render dropdown selalu dengan portal */}
-      {open && createPortal(renderDropdown(), document.body)}
+      {open && createPortal(
+        <ul
+          ref={dropdownRef}
+          className="absolute z-50 max-w-full bg-white border border-gray-200 rounded-lg shadow-lg animate-fadeIn"
+          style={{
+            top: `${position.top}px`,
+            left: `${position.left}px`,
+            position: "fixed",
+          }}
+          id={id}
+        >
+          {options.length === 0 ? (
+            <li className="px-3 py-2 text-sm text-gray-700">Tidak ada opsi tersedia</li>
+          ) : (
+            options.map((opsi, index) => (
+              <li
+                key={index}
+                onClick={() => handleSelect(opsi.value)}
+                className="px-3 py-2 text-sm text-gray-700 hover:bg-blue-50 cursor-pointer 
+                          first:rounded-t-lg last:rounded-b-lg transition-colors"
+              >
+                {opsi.label}
+              </li>
+            ))
+          )}
+        </ul>,
+        document.body
+      )}
     </div>
   );
 };

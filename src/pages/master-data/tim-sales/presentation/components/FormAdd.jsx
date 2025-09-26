@@ -3,15 +3,9 @@ import Label from "../../../../../shared/presentation/components/text/Label";
 import Options from "../../../../../shared/presentation/components/option/Option";
 import Button from "../../../../../shared/presentation/components/button/Button";
 
-const FormAdd = ({ title, formData, onInputChange, onSubmit, onClose }) => {
-  const branchOptions = [
-            { label: "East", value: "east" },
-            { label: "West 1", value: "west 1" },
-            { label: "Central 1", value: "central 1" },
-            { label: "Makassar", value: "makassar" },
-            { label: "Central 2", value: "central 2" },
-            { label: "West 2", value: "west 2" },
-          ]
+
+const FormAdd = ({ title, onInputChange, onSubmit, onClose,branchOptions }) => {
+  
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="text-lg font-semibold mb-4">{title}</div>
@@ -20,7 +14,6 @@ const FormAdd = ({ title, formData, onInputChange, onSubmit, onClose }) => {
         <InputField
           type="text"
           name="nama"
-          value={formData.nama}
           onChange={onInputChange}
           className="mt-1 block w-full p-2 border border-gray-300 rounded-md dark:bg-gray-700 dark:text-white dark:border-gray-600"
           required
@@ -39,7 +32,7 @@ const FormAdd = ({ title, formData, onInputChange, onSubmit, onClose }) => {
         <Button variant="secondary" rounded="lg" size="md" onClick={onClose}>
           Batal
         </Button>
-        <Button variant="success" rounded="lg" size="md" type="submit" onClick={onClose}>
+        <Button variant="success" rounded="lg" size="md" type="submit">
           Simpan
         </Button>
       </div>

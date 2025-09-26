@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useLayoutEffect } from "react";
 import { Icon } from "@iconify/react";
 import SidebarItem from "./SidebarItem";
 import { useTheme } from "../../../shared/presentation/styles/ThemeProvider";
@@ -14,15 +14,21 @@ const Sidebar = () => {
     setExpandedGroup(expandedGroup === label ? null : label);
   };
 
-  // Ref untuk mengukur tinggi sub-menu secara dinamis
+  // Ref untuk mengukur tinggi sub-menu
   const submenuRef = useRef(null);
 
-  // Hitung tinggi sub-menu setelah render
+  // State untuk tinggi submenu
   const [submenuHeight, setSubmenuHeight] = useState(0);
 
-  useEffect(() => {
+  // Perbarui tinggi submenu setelah DOM diperbarui
+  useLayoutEffect(() => {
     if (submenuRef.current && expandedGroup) {
-      setSubmenuHeight(submenuRef.current.scrollHeight);
+      // Gunakan requestAnimationFrame untuk memastikan DOM siap
+      requestAnimationFrame(() => {
+        const height = submenuRef.current.scrollHeight;
+        setSubmenuHeight(height || submenuRef.current.children.length * 60); // Fallback berdasarkan jumlah child (~60px per item)
+       
+      });
     } else {
       setSubmenuHeight(0);
     }
@@ -57,9 +63,10 @@ const Sidebar = () => {
         </div>
       </header>
       <nav className="mt-4">
-        {MENU_CONFIG.map((item) =>
-          item.children ? (
-            <div key={item.label}>
+        {MENU_CONFIG.map((item, itemIndex) => {
+        
+          return item.children ? (
+            <div key={`${item.label}-${itemIndex}`}>
               <button
                 onClick={() => toggleGroup(item.label)}
                 className="flex items-center w-full px-4 py-2 text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 focus:outline-none transition-colors"
@@ -77,34 +84,36 @@ const Sidebar = () => {
               {!isCollapsed && (
                 <div
                   ref={submenuRef}
-                  className="ml-6 space-y-1 overflow-hidden transition-all duration-150 ease-in-out origin-top"
+                  className="ml-6  overflow-hidden transition-max-height duration-300 ease-in-out"
                   style={{
-                    maxHeight: expandedGroup === item.label ? `${submenuHeight}px` : "0px",
-                    transform: expandedGroup === item.label ? "translateY(0)" : "translateY(-10px)",
-                    transitionProperty: "max-height, transform",
+                    maxHeight: expandedGroup === item.label ? `${submenuHeight+100}px` : "0px",
+                    opacity: expandedGroup === item.label ? 1 : 0,
                   }}
                 >
-                  {item.children.map((child) => (
-                    <SidebarItem
-                      key={child.path}
-                      path={child.path}
-                      label={child.label}
-                      isCollapsed={isCollapsed}
-                    />
-                  ))}
+                  {item.children.map((child, childIndex) => {
+                 
+                    return (
+                      <SidebarItem
+                        key={`${item.label}-${child.path}-${childIndex}`}
+                        path={child.path}
+                        label={child.label}
+                        isCollapsed={isCollapsed}
+                      />
+                    );
+                  })}
                 </div>
               )}
             </div>
           ) : (
             <SidebarItem
-              key={item.path}
+              key={`${item.path}-${itemIndex}`}
               path={item.path}
               icon={item.icon}
               label={item.label}
               isCollapsed={isCollapsed}
             />
-          )
-        )}
+          );
+        })}
       </nav>
     </aside>
   );

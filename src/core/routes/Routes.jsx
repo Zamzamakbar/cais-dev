@@ -6,8 +6,8 @@ import ActivityRoutes from "./CustomerActivityRoute";
 import JenisPerusahaanRoutes from "./master-data/JenisPerusahaanRoutes";
 import TimSalesRoutes from "./master-data/TimSalesRoutes";
 import KebutuhanRoutes from "./master-data/KebutuhanRoutes";
-
-
+import TrainingRoutes from "./master-data/TrainingRoutes";
+import PositionRoutes from "./master-data/PositionRoutes";
 
 const routes = [
   ...SpkRoutes,
@@ -19,9 +19,9 @@ const routes = [
   //Master Data
   ...JenisPerusahaanRoutes,
   ...TimSalesRoutes,
-  ...KebutuhanRoutes
-
-
+  ...KebutuhanRoutes,
+  ...TrainingRoutes,
+  ...PositionRoutes
 
 ];
 
