@@ -20,7 +20,7 @@ const usePosition = () => {
     { header: "Deskripsi", key: "description" },
     { header: "Layanan", key: "layanan" },
     { header: "Dibuat Tanggal", key: "created_at" },
-    { header: "Dibuat Oleh", key: "created_by" },
+    { header: "Dibuat Oleh", key: "creator" },
     {
       header: "Actions",
       cellRenderer: (row, { onDelete, rowIndex }) => (
@@ -62,7 +62,7 @@ const usePosition = () => {
       console.log("layanan options:", getLayananList);
     } catch (error) {
       console.error("Error fetching layanan options:", error);
-      alert("Gagal memuat opsi branch!");
+      alert("Gagal memuat opsi layanan!");
     }
   }, []);
   const loadEntitasOptions = useCallback(async () => {
@@ -77,7 +77,7 @@ const usePosition = () => {
       console.log("layanan options:", getEntitasList);
     } catch (error) {
       console.error("Error fetching layanan options:", error);
-      alert("Gagal memuat opsi branch!");
+      alert("Gagal memuat opsi entitas!");
     }
   }, []);
 
@@ -91,8 +91,9 @@ const usePosition = () => {
           ...item,
           entitas:item.company.name,
           layanan: layanan ? layanan.label : "-", // Map layanan_id to nama
+          creator: item.creator?.full_name, // Map layanan_id to nama
         }
-      }).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      });
       setData(sortedData);
 
     } catch (error) {

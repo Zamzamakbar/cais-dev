@@ -33,7 +33,7 @@ const useTimSalesView = () => {
       cellRenderer: (row, { rowIndex }) => (
         <ToggleButton
           value={row.is_leader}
-          onChange={(value) => handleLeaderChange(rowIndex, value)}
+          onChange={(value) => handleLeaderChange(rowIndex)}
           disabled={loading}
         />
       ),
@@ -136,21 +136,21 @@ const useTimSalesView = () => {
     }
   };
 
-  const handleLeaderChange = async (rowIndex, newValue) => {
+  const handleLeaderChange = async (rowIndex) => {
     const member = timSales.anggota[rowIndex];
     setLoading(true);
     try {
-      // Convert boolean to 0 or 1
-      const isLeaderValue = newValue ? 1 : 0;
+      
       const updatedLeader = {
-        id: id, // Team ID
-        member_id: member.id, // Member ID
+        id: id, 
+        member_id: member.id,
+        
     
       };
       console.log("Sending Updated Leader:", updatedLeader); // Debug payload
       const response = await updateLeaderAnggotaTim(updatedLeader);
       console.log("API Response:", response); // Debug response
-      alert("Status leader berhasil diperbarui!");
+     
       await loadTimSalesView(); // Refresh data
     } catch (error) {
       console.error("Error updating leader:", error);
@@ -215,6 +215,7 @@ const useTimSalesView = () => {
       };
       console.log("New Item Payload:", newItem);
       await addAnggotaTim(id, newItem);
+      await loadSalesOptions();
       await loadTimSalesView();
       setSelectedSales(null);
       alert("Anggota berhasil ditambahkan!");

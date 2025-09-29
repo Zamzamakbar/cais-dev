@@ -67,7 +67,7 @@ const useTimSales = () => {
     try {
       setLoading(true);
       const response = await fetchTimSales();
-      const sortedData = (response.data.data || []).sort((a, b) => 
+      const sortedData = (response.data || []).sort((a, b) => 
         new Date(b.created_at) - new Date(a.created_at)
       );
       setData(sortedData);

@@ -14,8 +14,8 @@ import { useState } from "react";
 
 function KebutuhanView() {
   const { dataDetailKebutuhan,handleOptionsChange,
-    kebutuhanDetailOptions, columns1, columns2, 
-    data, loading, handleInputChange, handleSubmit, handleOptionChange,
+    kebutuhanDetailOptions, columns1, columns2, tunjanganDetail,
+   loading,selectedJabatan, handleInputChange, handleSubmit,handleDelete,
     requirementDetail,
      error } = useKebutuhanView();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -44,6 +44,7 @@ function KebutuhanView() {
           width="w-160"
           name="jabatan"
           placeHolder="Pilih Salah Satu Jabatan"
+          value={selectedJabatan?.value}
           options={kebutuhanDetailOptions}
           loading={loading}
           onChange={handleOptionsChange}
@@ -64,7 +65,7 @@ function KebutuhanView() {
             <PlusCircle className="mr-2 inline" size={20} />
             Tambah Tunjangan
           </Button>
-          <Table columns={columns1} loading={loading} data={data} />
+          <Table columns={columns1} loading={loading} data={tunjanganDetail}onDelete={handleDelete} />
         </div>
         <div>
           <TitleCustom className="text-xl text-center">Requirement</TitleCustom>
@@ -80,7 +81,7 @@ function KebutuhanView() {
             <PlusCircle className="mr-2 inline" size={20} />
             Tambah Requirement
           </Button>
-          <Table columns={columns2} loading={loading} data={requirementDetail} />
+          <Table columns={columns2} loading={loading} data={requirementDetail} onDelete={handleDelete} />
         </div>
       </div>
       <Modal isOpen={isModalOpen} onClose={handleCloseModal}>

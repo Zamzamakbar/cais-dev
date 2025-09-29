@@ -47,7 +47,7 @@ export const login = async (username, password) => {
 export const logout = () => {
   localStorage.removeItem("isAuthenticated");
   localStorage.removeItem("token");
-  localStorage.removeItem("user"); // Hapus data user juga
+  localStorage.removeItem("user"); 
 };
 
 export const isAuthenticated = () => {

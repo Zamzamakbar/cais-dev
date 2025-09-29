@@ -9,7 +9,8 @@ const FormAddTunjangan =({ title, onInputChange, onSubmit, onClose }) =>{
       <div>
         <Label>Nama Tunjangan</Label>
         <InputField
-          name="nama"         
+          name="tunjangan"
+          onChange={onInputChange}         
         />
       </div>
       <div>
@@ -17,13 +18,14 @@ const FormAddTunjangan =({ title, onInputChange, onSubmit, onClose }) =>{
         <InputField
           type="rupiah"
           name="nominal"
+          onChange={onInputChange}
         />
       </div>
       <div className="flex justify-end space-x-4">
         <Button variant="secondary" rounded="lg" size="md" onClick={onClose}>
           Batal
         </Button>
-        <Button variant="success" rounded="lg" size="md" type="submit" onClick={onClose}>
+        <Button variant="success" rounded="lg" size="md" type="submit" >
           Simpan
         </Button>
       </div>

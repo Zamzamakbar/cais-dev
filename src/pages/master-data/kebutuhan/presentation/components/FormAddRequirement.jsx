@@ -9,7 +9,8 @@ const FormAddRequirement =({ title, onInputChange, onSubmit, onClose }) =>{
       <div>
         <Label>Requirement</Label>
         <InputField
-          name="nama"         
+          name="requirement" 
+          onChange={onInputChange}        
         />
       </div>
       
@@ -17,7 +18,7 @@ const FormAddRequirement =({ title, onInputChange, onSubmit, onClose }) =>{
         <Button variant="secondary" rounded="lg" size="md" onClick={onClose}>
           Batal
         </Button>
-        <Button variant="success" rounded="lg" size="md" type="submit" onClick={onClose}>
+        <Button variant="success" rounded="lg" size="md" type="submit" >
           Simpan
         </Button>
       </div>

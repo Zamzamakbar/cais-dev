@@ -63,7 +63,8 @@ function InputField({
           ...e,
           target: {
             ...e.target,
-            value: rawInput, // Kirim nilai mentah (tanpa titik) ke onChange
+            value: rawInput,
+            name:e.target.name 
           },
         });
       }
