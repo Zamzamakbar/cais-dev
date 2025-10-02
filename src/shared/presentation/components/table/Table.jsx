@@ -6,7 +6,7 @@ import TableBody from "./Body";
 const Table = ({ columns, data, loading, className = "", onView, onDelete }) => {
   // Constants
   const ITEMS_PER_PAGE = 15;
-  const MAX_PAGE_TABS = 5;
+  const MAX_PAGE_TABS = 5; // Maximum visible tabs
 
   // State Management
   const [currentPage, setCurrentPage] = useState(1);
@@ -36,7 +36,11 @@ const Table = ({ columns, data, loading, className = "", onView, onDelete }) => 
     let startPage = Math.max(1, currentPage - Math.floor(MAX_PAGE_TABS / 2));
     let endPage = Math.min(totalPages, startPage + MAX_PAGE_TABS - 1);
 
-    if (endPage - startPage + 1 < MAX_PAGE_TABS) {
+    // Adjust if total pages are less than MAX_PAGE_TABS
+    if (totalPages <= MAX_PAGE_TABS) {
+      startPage = 1;
+      endPage = totalPages;
+    } else if (endPage - startPage + 1 < MAX_PAGE_TABS) {
       startPage = Math.max(1, endPage - MAX_PAGE_TABS + 1);
     }
 
@@ -52,6 +56,21 @@ const Table = ({ columns, data, loading, className = "", onView, onDelete }) => 
         >
           {i}
         </Button>
+      );
+    }
+    // Add ellipsis if there are more pages
+    if (endPage < totalPages) {
+      tabs.push(
+        <span key="ellipsis-end" className="mx-1 text-gray-500">
+          ...
+        </span>
+      );
+    }
+    if (startPage > 1) {
+      tabs.unshift(
+        <span key="ellipsis-start" className="mx-1 text-gray-500">
+          ...
+        </span>
       );
     }
     return tabs;
@@ -71,7 +90,10 @@ const Table = ({ columns, data, loading, className = "", onView, onDelete }) => 
 
   return (
     <>
-      <div className={`overflow-x-auto rounded-xl shadow-sm border border-gray-200 ${className}`}>
+      <div
+        className={`overflow-x-auto rounded-xl shadow-sm border border-gray-200 ${className}`}
+
+      >
         <table className="w-full text-sm dark:text-white">
           <TableHeader columns={columns} loading={loading} />
           <TableBody
@@ -83,6 +105,7 @@ const Table = ({ columns, data, loading, className = "", onView, onDelete }) => 
             onDelete={onDelete}
             indexOfFirstItem={indexOfFirstItem}
             getTableVariants={getTableVariants}
+            pageKey={currentPage} // Add unique key for page change
           />
         </table>
       </div>

@@ -86,12 +86,12 @@ const usePosition = () => {
       setLoading(true);
       const response = await fetchPosition();
       const sortedData = (response.data || []).map((item) => {
-        const layanan = layananOptions.find((option) => option.value === item.layanan_id);
+      
         return {
           ...item,
           entitas:item.company.name,
-          layanan: layanan ? layanan.label : "-", // Map layanan_id to nama
-          creator: item.creator?.full_name, // Map layanan_id to nama
+          layanan: item.kebutuhan?.nama, 
+          creator: item.creator?.full_name, 
         }
       });
       setData(sortedData);
@@ -103,7 +103,6 @@ const usePosition = () => {
       setLoading(false);
     }
   }, []);
-  // }, [layananOptions]);
 
   useEffect(() => {
     loadData();
@@ -114,11 +113,6 @@ const usePosition = () => {
   const handleView = (rowIndex) => {
     const selectedItem = data[rowIndex];
     setSelectedId(selectedItem.id);
-    setFormData({
-      nama: selectedItem.nama,
-      branch: selectedItem.branch,
-      branch_id: selectedItem.branch_id
-    });
     navigate(`/master-data/position/view/${selectedItem.id}`);
   };
 
@@ -152,7 +146,6 @@ const usePosition = () => {
     console.log("sndjsndksndsk", formData)
     try {
       const currentUser = getCurrentUser() || "Unknown User";
-      
         const newPosition = {
           entitas: formData.entitas,
           layanan: formData.layanan,

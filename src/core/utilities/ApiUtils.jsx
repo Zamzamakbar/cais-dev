@@ -37,7 +37,6 @@ const apiRequest = async (url, method, body = null) => {
   }
 };
 
-// Helper untuk memeriksa apakah string adalah JSON valid
 const isJson = (str) => {
   try {
     JSON.parse(str);
@@ -47,7 +46,6 @@ const isJson = (str) => {
   }
 };
 
-// Fungsi khusus untuk setiap metode HTTP
 export const Get = async (url) => {
   return apiRequest(url, "GET");
 };
