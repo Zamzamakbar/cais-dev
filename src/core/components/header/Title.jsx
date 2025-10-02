@@ -17,7 +17,7 @@ function Title() {
       }
     }
 
-    return "Page Not Found";
+    return;
   };
 
   useEffect(() => {

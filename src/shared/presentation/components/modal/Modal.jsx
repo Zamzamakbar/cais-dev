@@ -1,8 +1,9 @@
 import React, { useRef, useEffect } from "react";
 import { motion, useAnimation } from "framer-motion";
+import { Icon } from "@iconify/react";
 
 
-const Modal = ({ isOpen, children, initialPosition = { x: 0, y: 0 } }) => {
+const Modal = ({ isOpen, children,onClose, initialPosition = { x: 0, y: 0 } }) => {
   const modalRef = useRef(null);
   const controls = useAnimation();
 
@@ -50,7 +51,7 @@ const Modal = ({ isOpen, children, initialPosition = { x: 0, y: 0 } }) => {
         animate={controls}
         onAnimationComplete={() => {}}
       >
-        
+       
         {children}
       </motion.div>
     </div>

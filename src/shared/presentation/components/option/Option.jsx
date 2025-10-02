@@ -69,9 +69,7 @@ const Options = ({
   };
 
   const renderedLabel = selected
-    ? options.find((opsi) => opsi.value === value)?.label || 
-      options.find((opsi) => opsi.label === selected)?.label || 
-      selected 
+    ? options.find((opsi) => opsi.value === selected)?.label || placeHolder
     : placeHolder;
 
   console.log("Options: selected:", selected);

@@ -2,10 +2,12 @@ import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 
-function CustomDatePicker({ value, onChange }) {
+function CustomDatePicker({ id,name,value, onChange }) {
   return (
     <LocalizationProvider dateAdapter={AdapterDayjs}>
       <DatePicker
+      id={id}
+      name={name}
         value={value}
         sx={{ borderRadius: "8px !important" }}
         onChange={onChange}

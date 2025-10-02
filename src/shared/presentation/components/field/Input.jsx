@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Upload } from "lucide-react";
 import InputFieldSkeleton from "../loader/skeleton/InputFieldSkeleton";
+import { formatCurrency } from "../../../../core/utilities/formatCurrency"; // Import formatCurrency
 
 function InputField({
   type = "text",
@@ -24,22 +25,17 @@ function InputField({
   useEffect(() => {
     if (initialValue !== undefined) {
       if (type === "rupiah") {
-        setValue(formatRupiah(initialValue));
+        setValue(formatCurrency(initialValue, "id-ID", "IDR")); // Use formatCurrency
       } else {
-        setValue(initialValue); // Gunakan nilai asli untuk type selain rupiah
+        setValue(initialValue); // Use raw value for other types
       }
     }
   }, [initialValue, type]);
 
-  // Fungsi untuk memformat nilai menjadi format Rupiah
-  const formatRupiah = (value) => {
-    const numericValue = value.toString().replace(/\D/g, ""); // Hanya ambil angka
-    return numericValue ? parseInt(numericValue).toLocaleString("id-ID") : "";
-  };
-
   // Fungsi untuk mendapatkan nilai mentah (tanpa format) dari input
   const unformatRupiah = (formattedValue) => {
-    return formattedValue.replace(/\D/g, ""); // Hapus semua karakter non-angka
+    const numericValue = formattedValue.replace(/[^\d.-]/g, ""); // Remove all non-numeric except decimal
+    return numericValue ? parseFloat(numericValue) || 0 : 0; // Convert to number, default to 0
   };
 
   const handleChange = (e) => {
@@ -55,23 +51,24 @@ function InputField({
         });
       }
     } else if (type === "rupiah") {
-      const rawInput = e.target.value.replace(/\D/g, ""); // Hanya ambil angka dari input
-      const formattedValue = formatRupiah(rawInput); // Format ulang ke Rupiah
+      const rawInput = e.target.value.replace(/[^\d]/g, ""); // Only allow digits
+      const numericValue = rawInput ? parseInt(rawInput, 10) : 0; // Convert to integer
+      const formattedValue = formatCurrency(numericValue, "id-ID", "IDR"); // Format with currency
       setValue(formattedValue);
       if (onChange) {
         onChange({
           ...e,
           target: {
             ...e.target,
-            value: rawInput,
-            name:e.target.name 
+            value: numericValue, // Pass raw numeric value
+            name: e.target.name,
           },
         });
       }
     } else {
-      setValue(e.target.value); // Gunakan nilai asli untuk type selain rupiah
+      setValue(e.target.value); // Use raw value for other types
       if (onChange) {
-        onChange(e); // Kirim event asli
+        onChange(e); // Pass original event
       }
     }
   };
@@ -160,7 +157,7 @@ function InputField({
       name={name}
       value={value || ""}
       checked={checked}
-      placeholder={placeHolder}
+      placeholder={placeHolder || "Masukkan data"}
       onChange={handleChange}
       disabled={propDisabled}
       className={`${width} ${height} ${className} border border-gray-300 text-gray-700 dark:text-gray-900 bg-white dark:bg-gray-200 placeholder-gray-500 shadow-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}

@@ -3,7 +3,17 @@ import { motion } from "framer-motion";
 import TableSkeleton from "../loader/skeleton/TableSkeleton";
 const emptyDataPath = "/assets/graphic/emptyData.svg";
 
-const TableBody = ({ columns, data, loading, currentData, onView, onDelete, indexOfFirstItem, getTableVariants }) => {
+const TableBody = ({
+  columns,
+  data,
+  loading,
+  currentData,
+  onView,
+  onDelete,
+  indexOfFirstItem,
+  getTableVariants,
+  pageKey, // New prop to force re-render on page change
+}) => {
   return (
     <motion.tbody
       className="divide-y divide-gray-300 bg-white dark:bg-accent-dark dark:divide-gray-600"
@@ -11,8 +21,8 @@ const TableBody = ({ columns, data, loading, currentData, onView, onDelete, inde
       animate="animate"
       exit="exit"
       variants={getTableVariants()}
-      transition={{ duration: 0.5, ease: "easeInOut" }}
-      key={currentData.length}
+      transition={{ duration: 0.5, ease: "easeInOut" }} // Ensure easeInOut transition
+      key={pageKey} // Unique key per page to trigger animation
     >
       {loading ? (
         <TableSkeleton columns={columns} itemsPerPage={8} />
