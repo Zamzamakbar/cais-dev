@@ -1,4 +1,4 @@
-import ListSalaryRule from "../../../pages/master-keuangan/salary-rule/presentation/layouts/List";
+import ListSalaryRule from "@/pages/master-keuangan/salary-rule/presentation/layouts/List";
 
 const SalaryRuleRoutes = [
   {

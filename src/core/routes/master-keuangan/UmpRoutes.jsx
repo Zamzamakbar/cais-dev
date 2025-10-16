@@ -1,5 +1,5 @@
-import ListUmp from "../../../pages/master-keuangan/ump/presentation/layouts/List";
-import UmpView from "../../../pages/master-keuangan/ump/presentation/layouts/View";
+import ListUmp from "@/pages/master-keuangan/ump/presentation/layouts/List";
+import UmpView from "@/pages/master-keuangan/ump/presentation/layouts/View";
 
 const UmpRoutes = [
   {

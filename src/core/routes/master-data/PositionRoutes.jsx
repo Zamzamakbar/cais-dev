@@ -1,5 +1,5 @@
-import ListPosition from "../../../pages/master-data/position/presentation/layouts/List";
-import PositionView from "../../../pages/master-data/position/presentation/layouts/View";
+import ListPosition from "@/pages/master-data/position/presentation/layouts/List";
+import PositionView from "@/pages/master-data/position/presentation/layouts/View";
 
 
 const PositionRoutes = [

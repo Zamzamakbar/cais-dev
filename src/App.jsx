@@ -8,7 +8,7 @@ import NotFoundPage from "./core/pages/NotFoundPage";
 
 
 export default function App() {
-  console.log("App rendering with routes:", routes); // Debug routes
+  
   return (
     <ThemeProvider>
       <Routes>

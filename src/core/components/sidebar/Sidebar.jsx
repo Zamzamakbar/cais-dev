@@ -4,7 +4,7 @@ import SidebarItem from "./SidebarItem";
 import { useTheme } from "../../../shared/presentation/styles/ThemeProvider";
 import { MENU_CONFIG } from "../../config/MenuConfig";
 import { useNavigate } from "react-router-dom"; // For navigation after logout
-import { logout } from "../../../pages/auth/services/authServices";
+import { logout } from "@/pages/auth/services/authServices";
 
 const Sidebar = () => {
   const { isDarkMode, toggleTheme } = useTheme();

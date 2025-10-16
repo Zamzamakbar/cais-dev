@@ -1,5 +1,5 @@
-import ListUmk from "../../../pages/master-keuangan/umk/presentation/layouts/List";
-import UmkView from "../../../pages/master-keuangan/umk/presentation/layouts/View";
+import ListUmk from "@/pages/master-keuangan/umk/presentation/layouts/List";
+import UmkView from "@/pages/master-keuangan/umk/presentation/layouts/View";
 
 
 const UmkRoutes = [

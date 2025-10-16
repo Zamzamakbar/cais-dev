@@ -1,5 +1,5 @@
-import ListKebutuhan from "../../../pages/master-data/kebutuhan/presentation/layouts/List";
-import KebutuhanView from "../../../pages/master-data/kebutuhan/presentation/layouts/View";
+import ListKebutuhan from "@/pages/master-data/kebutuhan/presentation/layouts/List";
+import KebutuhanView from "@/pages/master-data/kebutuhan/presentation/layouts/View";
 
 const KebutuhanRoutes = [
   {

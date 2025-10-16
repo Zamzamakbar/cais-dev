@@ -1,4 +1,4 @@
-import ListTop from "../../../pages/master-keuangan/top/presentation/layouts/List";
+import ListTop from "@/pages/master-keuangan/top/presentation/layouts/List";
 
 const TopRoutes = [
   {

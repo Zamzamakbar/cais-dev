@@ -1,6 +1,6 @@
-import PksAdd from "../../pages/pks/presentation/layouts/Add";
-import PksList from "../../pages/pks/presentation/layouts/List";
-import PksView from "../../pages/pks/presentation/layouts/View";
+import PksAdd from "@/pages/pks/presentation/layouts/Add";
+import PksList from "@/pages/pks/presentation/layouts/List";
+import PksView from "@/pages/pks/presentation/layouts/View";
 
 
 

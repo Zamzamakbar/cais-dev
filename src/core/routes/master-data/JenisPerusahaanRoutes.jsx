@@ -1,4 +1,4 @@
-import ListJenisPerusahaan from "../../../pages/master-data/jenis-perusahaan/presentation/layouts/List";
+import ListJenisPerusahaan from "@/pages/master-data/jenis-perusahaan/presentation/layouts/List";
 
 
 

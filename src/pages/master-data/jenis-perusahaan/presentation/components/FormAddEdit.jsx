@@ -29,7 +29,7 @@ const FormAddEdit = ({ title, formData, onInputChange, onSubmit, onClose, disabl
           value={formData?.resiko || ""} // Fallback untuk keamanan
           onChange={onInputChange}
           options={riskOptions}
-          className="mt-1 block w-full p-2 border border-gray-300 rounded-md dark:bg-gray-700 dark:text-white dark:border-gray-600"
+         
           disabled={disabled} // Nonaktifkan saat loading
         />
       </div>

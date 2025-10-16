@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Container from "../../../../shared/presentation/components/container/Container";
 import Header from "../components/view/Header";
 import Content from "../components/view/Content";
-import TabPanel from "../../../../shared/presentation/components/panel/Tab";
+import TabPanel from "../../../../shared/presentation/components/tab/Tab";
 import { InfoIcon, DollarSignIcon, FileTextIcon } from "lucide-react";
 
 function QuotationView() {

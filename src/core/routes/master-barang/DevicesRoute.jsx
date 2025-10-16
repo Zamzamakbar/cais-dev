@@ -1,5 +1,5 @@
-import ListDevices from "../../../pages/master-barang/devices/presentation/layouts/List";
-import DevicesView from "../../../pages/master-barang/devices/presentation/layouts/View";
+import ListDevices from "@/pages/master-barang/devices/presentation/layouts/List";
+import DevicesView from "@/pages/master-barang/devices/presentation/layouts/View";
 
 
 const DevicesRoutes = [

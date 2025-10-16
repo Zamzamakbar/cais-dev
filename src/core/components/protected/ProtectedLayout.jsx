@@ -4,7 +4,7 @@ import Sidebar from "../sidebar/Sidebar"; // Sesuaikan path
 import Title from "../header/Title"; // Sesuaikan path
 
 const ProtectedLayout = () => {
-  console.log("Rendering ProtectedLayout"); // Debug
+  
   return (
     <div className="flex h-screen bg-accent dark:bg-accent-dark">
       <Sidebar /> {/* Sidebar muncul di sisi kiri */}

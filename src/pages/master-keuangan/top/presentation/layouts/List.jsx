@@ -55,7 +55,7 @@ function ListTop() {
           disabled={loading}
         >
           <PlusCircle className="mr-2 inline" size={20} />
-          Tambah Management Fee
+          Tambah TOP
         </Button>
       </div>
       <Table

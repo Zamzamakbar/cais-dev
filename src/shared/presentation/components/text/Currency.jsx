@@ -1,6 +1,6 @@
-// src/components/Currency.jsx
+import { formatCurrency } from "@/core/utilities/format";
 import React from "react";
-import { formatCurrency } from "../../../../core/utilities/formatCurrency";
+
 
 const Currency = ({ value, locale = "id-ID", currency = "IDR", className = "" }) => {
   const formattedValue = formatCurrency(value, locale, currency);

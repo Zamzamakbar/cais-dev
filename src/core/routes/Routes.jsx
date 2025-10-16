@@ -1,5 +1,4 @@
 import PksRoutes from "./PksRoute";
-import leadsRoutes from "./LeadsRoute";
 import QuotationRoutes from "./QuotationRoute";
 import SpkRoutes from "./SpkRoute";
 import ActivityRoutes from "./CustomerActivityRoute";
@@ -18,12 +17,14 @@ import TopRoutes from "./master-keuangan/TopRoutes";
 import UmpRoutes from "./master-keuangan/UmpRoutes";
 import UmkRoutes from "./master-keuangan/UmkRoutes";
 import SalaryRuleRoutes from "./master-keuangan/SalaryRuleRoutes";
+import MenuManagerRoutes from "./apps-manager/MenuManagerRoutes";
+import LeadsRoutes from "./leads/LeadsRoute";
 
 const routes = [
   ...SpkRoutes,
   ...QuotationRoutes,
   ...PksRoutes,
-  ...leadsRoutes,
+  ...LeadsRoutes,
   ...ActivityRoutes,
   
   //Master Data
@@ -46,6 +47,9 @@ const routes = [
   ...UmpRoutes,
   ...UmkRoutes,
   ...SalaryRuleRoutes,
+
+  //Apps Manager
+  ...MenuManagerRoutes,
 
 
 
