@@ -15,7 +15,7 @@ const Options = ({
   const [selected, setSelected] = useState(value || "");
   const triggerRef = useRef(null);
   const dropdownRef = useRef(null);
-  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [position, setPosition] = useState({ top: 0, left: 0, width: 0 });
 
   // Sync selected with value prop
   useEffect(() => {
@@ -41,7 +41,7 @@ const Options = ({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Update dropdown position before visual rendering
+  // Update dropdown position and width before visual rendering
   useLayoutEffect(() => {
     const updatePosition = () => {
       if (triggerRef.current && open) {
@@ -49,6 +49,7 @@ const Options = ({
         setPosition({
           top: rect.bottom + window.scrollY,
           left: rect.left + window.scrollX,
+          width: rect.width, 
         });
       }
     };
@@ -56,7 +57,11 @@ const Options = ({
     updatePosition();
     if (open) {
       window.addEventListener("scroll", updatePosition, true);
-      return () => window.removeEventListener("scroll", updatePosition, true);
+      window.addEventListener("resize", updatePosition, true);
+      return () => {
+        window.removeEventListener("scroll", updatePosition, true);
+        window.removeEventListener("resize", updatePosition, true);
+      };
     }
   }, [open]);
 
@@ -76,7 +81,7 @@ const Options = ({
   console.log("Options: rendered label:", renderedLabel);
 
   return (
-    <div className={`relative ${width}`} ref={triggerRef}>
+    <div className="relative mx-auto" ref={triggerRef}>
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -90,11 +95,13 @@ const Options = ({
       {open && createPortal(
         <ul
           ref={dropdownRef}
-          className="absolute z-50 max-w-full bg-white border border-gray-200 rounded-lg shadow-lg animate-fadeIn"
+          className={`absolute z-50 mt-1 bg-white border border-gray-200 rounded-lg shadow-lg animate-fadeIn`}
           style={{
             top: `${position.top}px`,
             left: `${position.left}px`,
-            position: "fixed",
+            width: `${position.width}px`, // Set lebar dropdown sama dengan trigger
+            minWidth: "200px", 
+           
           }}
           id={id}
         >

@@ -1,5 +1,5 @@
-import ListKaporlap from "../../../pages/master-barang/kaporlap/presentation/layouts/List";
-import KaporlapView from "../../../pages/master-barang/kaporlap/presentation/layouts/View";
+import ListKaporlap from "@/pages/master-barang/kaporlap/presentation/layouts/List";
+import KaporlapView from "@/pages/master-barang/kaporlap/presentation/layouts/View";
 
 
 const KaporlapRoutes = [

@@ -26,7 +26,7 @@ const Title = (className) => {
     console.log("Current path:", location.pathname, "Title:", newTitle); // Debug
   }, [location.pathname]);
 
-  return <div className={`text-2xl font-semibold text-primary dark:text-accent ${className} `}>{title}</div>;
+  return <div className={`text-2xl font-semibold text-primary dark:text-white ${className} `}>{title}</div>;
 };
 
 export default Title;

@@ -1,7 +1,7 @@
-import QuotationAdd from "../../pages/quotation/presentation/layouts/Add";
-import QuotationList from "../../pages/quotation/presentation/layouts/List";
-import QuotationStep from "../../pages/quotation/presentation/layouts/Step";
-import QuotationView from "../../pages/quotation/presentation/layouts/View";
+import QuotationAdd from "@/pages/quotation/presentation/layouts/Add";
+import QuotationList from "@/pages/quotation/presentation/layouts/List";
+import QuotationStep from "@/pages/quotation/presentation/layouts/Step";
+import QuotationView from "@/pages/quotation/presentation/layouts/View";
 
 
 

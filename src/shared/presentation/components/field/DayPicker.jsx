@@ -6,16 +6,15 @@ import { Calendar } from "lucide-react";
 const DayPicker = ({ name, value, onChange, placeHolder = "Pilih Tanggal", className = "w-full", disabled = false }) => {
   const [selectedDate, setSelectedDate] = useState(null);
 
-  // Sinkronkan selectedDate dengan value prop saat value berubah
   useEffect(() => {
     console.log("DayPicker value received:", value, "for name:", name);
     if (value && !isNaN(value) && parseInt(value) >= 1 && parseInt(value) <= 31) {
-      // Jika value adalah angka tanggal yang valid (1-31), gunakan tanggal saat ini dengan hari yang sesuai
+     
       const today = new Date();
       const newDate = new Date(today.setDate(parseInt(value)));
       setSelectedDate(newDate);
     } else {
-      setSelectedDate(null); // Reset jika value tidak valid
+      setSelectedDate(null); 
     }
   }, [value]);
 

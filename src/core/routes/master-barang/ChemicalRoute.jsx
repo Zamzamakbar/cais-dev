@@ -1,5 +1,5 @@
-import ListChemical from "../../../pages/master-barang/chemical/presentation/layouts/List";
-import ChemicalView from "../../../pages/master-barang/chemical/presentation/layouts/View";
+import ListChemical from "@/pages/master-barang/chemical/presentation/layouts/List";
+import ChemicalView from "@/pages/master-barang/chemical/presentation/layouts/View";
 
 
 

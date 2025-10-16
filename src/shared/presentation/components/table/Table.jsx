@@ -3,9 +3,9 @@ import Button from "../button/Button";
 import TableHeader from "./Header";
 import TableBody from "./Body";
 
-const Table = ({ columns, data, loading, className = "", onView, onDelete }) => {
+const Table = ({ columns, data, loading, className = "", onView, onDelete, ITEMS_PER_PAGE = 15}) => {
   // Constants
-  const ITEMS_PER_PAGE = 15;
+  
   const MAX_PAGE_TABS = 5; // Maximum visible tabs
 
   // State Management

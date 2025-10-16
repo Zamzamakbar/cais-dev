@@ -1,4 +1,4 @@
-import ListManagementFee from "../../../pages/master-keuangan/management-fee/presentation/layouts/List";
+import ListManagementFee from "@/pages/master-keuangan/management-fee/presentation/layouts/List";
 
 
 

@@ -1,6 +1,6 @@
-import AddActivity from "../../pages/customer-activity/presentation/layouts/add";
-import ListActivity from "../../pages/customer-activity/presentation/layouts/list";
-import ActivityView from "../../pages/customer-activity/presentation/layouts/view";
+import AddActivity from "@/pages/customer-activity/presentation/layouts/add";
+import ListActivity from "@/pages/customer-activity/presentation/layouts/list";
+import ActivityView from "@/pages/customer-activity/presentation/layouts/view";
 
 
 const ActivityRoutes = [

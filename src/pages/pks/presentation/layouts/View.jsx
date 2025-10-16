@@ -11,7 +11,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import Content from "../components/view/Content";
 import Header from "../components/view/Header";
-import TabPanel from "../../../../shared/presentation/components/panel/Tab";
+import TabPanel from "../../../../shared/presentation/components/tab/Tab";
 import Container from "../../../../shared/presentation/components/container/Container";
 
 const PksView = () => {

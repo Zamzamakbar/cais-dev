@@ -1,5 +1,5 @@
-import ListTimSales from "../../../pages/master-data/tim-sales/presentation/layouts/List";
-import TimSalesView from "../../../pages/master-data/tim-sales/presentation/layouts/View";
+import ListTimSales from "@/pages/master-data/tim-sales/presentation/layouts/List";
+import TimSalesView from "@/pages/master-data/tim-sales/presentation/layouts/View";
 
 const TimSalesRoutes = [
   {

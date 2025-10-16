@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Upload } from "lucide-react";
 import InputFieldSkeleton from "../loader/skeleton/InputFieldSkeleton";
-import { formatCurrency } from "../../../../core/utilities/formatCurrency"; // Import formatCurrency
+import { formatCurrency } from "../../../../core/utilities/format"; // Import formatCurrency
 
 function InputField({
   type = "text",
@@ -160,7 +160,7 @@ function InputField({
       placeholder={placeHolder || "Masukkan data"}
       onChange={handleChange}
       disabled={propDisabled}
-      className={`${width} ${height} ${className} border border-gray-300 text-gray-700 dark:text-gray-900 bg-white dark:bg-gray-200 placeholder-gray-500 shadow-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
+      className={`${width} ${height} ${className} border border-gray-300 text-gray-700 dark:text-gray-900 bg-white dark:bg-gray-100 placeholder-gray-500 shadow-sm px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500`}
       {...props}
     />
   );

@@ -82,6 +82,23 @@ export const MENU_CONFIG = [
 
     },
     {
+        icon: "material-symbols:receipt-long",
+        label: "Apps Manager",
+        children: [
+            {
+                label: "Menu Manager",
+                path: "/apps-manager/menu-manager",
+            },
+            
+        ]
+
+    },
+    {
+        path: "/leads",
+        icon: "material-symbols:receipt-long",
+        label: "Leads",
+    },
+    {
         path: "/quotation",
         icon: "material-symbols:receipt-long",
         label: "Quotation",

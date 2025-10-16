@@ -1,5 +1,5 @@
 
-const Button = ({ children, variant = "primary", size = "md", onClick, disabled = false,
+const Button = ({ children,type, variant = "primary", size = "md", onClick, disabled = false,
     className = "", rounded = "lg", ...props }) => {
     const variantStyles = {
         primary: "bg-primary hover:bg-color-navy text-white",
@@ -31,6 +31,7 @@ const Button = ({ children, variant = "primary", size = "md", onClick, disabled 
 
     return (
         <button
+            type={type || 'button'}
             onClick={onClick}
             disabled={disabled}
             className={ClassName}

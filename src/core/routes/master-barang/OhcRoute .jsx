@@ -1,5 +1,5 @@
-import ListOhc from "../../../pages/master-barang/ohc/presentation/layouts/List";
-import OhcView from "../../../pages/master-barang/ohc/presentation/layouts/View";
+import ListOhc from "@/pages/master-barang/ohc/presentation/layouts/List";
+import OhcView from "@/pages/master-barang/ohc/presentation/layouts/View";
 
 const OhcRoutes = [
   {

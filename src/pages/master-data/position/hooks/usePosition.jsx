@@ -89,7 +89,7 @@ const usePosition = () => {
       
         return {
           ...item,
-          entitas:item.company.name,
+          entitas:item.company_name,
           layanan: item.kebutuhan?.nama, 
           creator: item.creator?.full_name, 
         }

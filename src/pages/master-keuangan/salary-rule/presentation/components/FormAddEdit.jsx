@@ -115,7 +115,7 @@ const FormAddEdit = ({ title, formData, onInputChange, onSubmit, onClose, }) => 
           <Label>Pembayaran Invoice</Label>
           <DayPicker
             name="pembayaran_invoice"
-            value={formData?.pembayaran_invoice || ""}
+            value={formData?.tgl_pembayaran_invoice || ""}
             onChange={onInputChange}
             required
 
@@ -127,7 +127,7 @@ const FormAddEdit = ({ title, formData, onInputChange, onSubmit, onClose, }) => 
           <Label>Rilis Payroll</Label>
           <DayPicker
             name="rilis_payroll"
-            value={formData?.rilis_payroll || ""}
+            value={formData?.tgl_rilis_payroll || ""}
             onChange={onInputChange}
             required
 
